@@ -10,7 +10,8 @@ export type OfficialState =
 export type ExploitationEvidence = 'NONE' | 'SUSPECTED' | 'CONFIRMED';
 export type Exposure = 'INTERNAL' | 'LIMITED' | 'INTERNET';
 export type TaskStatus = 'OPEN' | 'IN_PROGRESS' | 'VERIFYING' | 'VERIFIED' | 'FAILED' | 'CANCELLED';
-export type DataMode = 'live' | 'cached' | 'synthetic';
+/** live: from a feed adapter; cached: served from the feed cache; local: imported or entered locally; synthetic: demo data. */
+export type DataMode = 'live' | 'cached' | 'synthetic' | 'local';
 
 export interface Control {
   id: string;
@@ -36,7 +37,7 @@ export interface Provenance {
   sourceUrl?: string;
   retrievedAt: string;
   updatedAt: string;
-  kind: 'synthetic-seed' | 'cached-live' | 'live';
+  kind: 'synthetic-seed' | 'cached-live' | 'live' | 'local-import';
 }
 
 export interface PriorityFactor {

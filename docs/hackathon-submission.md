@@ -90,7 +90,7 @@ Two synthetic records show the rule. CVE-2099-10131 has CVSS 10.0 and EPSS 99%, 
 
 All demo data is synthetic and labeled. Synthetic CVE IDs use the fictional year 2099, so they cannot match a real CVE record. In the demo, KEV flags are synthetic scenario flags, not real CISA KEV membership.
 
-**Try it in a minute:** open the [live demo](https://hy3yh.github.io/zero-day-cemetery/). It runs entirely in your browser with 48 invented records and contacts no server, feed, or AI provider. Compare CVE-2099-12000 (synthetic KEV flag, Known Exploited) with CVE-2099-12001 (CVSS 9.1, EPSS 74%, not KEV, so Critical), run the simulator, then pass or fail a verification in Patch Necromancer. Sandbox changes reset on reload.
+**Try it in a minute:** open the [live demo](https://hy3yh.github.io/zero-day-cemetery/). It runs entirely in your browser with 48 invented records and contacts no server, feed, or AI provider. Compare CVE-2099-12000 (synthetic KEV flag, Known Exploited) with CVE-2099-12001 (CVSS 9.1, EPSS 74%, no KEV flag or confirmed evidence, so not Known Exploited), run the simulator, then pass or fail a verification in Patch Necromancer. Sandbox changes reset on reload.
 
 ### How we built it
 
@@ -176,7 +176,7 @@ Best Startup, Best Student, Best Ghost of Kiroween Past, and Best Kiro Crew App 
 |---|---|
 | Local app (API and web) | Working. The demo path was verified in headless Chromium against the real API on a fresh seed, 2026-12-01 (JST). |
 | Hosted static demo | Browser-only build with 48 synthetic records. It contacts no server, feed, or AI provider. Remediation runs in a sandbox that resets on reload. |
-| Build, tests, audit | At the final gate on 2026-12-01 (12:48 JST), on macOS with Node.js v24.21.0 and npm 11.19.0: `npm run build` succeeded, `npm test` passed 236 tests in 24 files with 0 failures (shared 142 in 10 files, server 39 in 6, web 55 in 8), `npm audit` found 0 vulnerabilities, and the secret guard (`node scripts/secret-guard.mjs --all`) reported no findings. Details: [Testing report](testing-report.md). |
+| Build, tests, audit | At the final gate on 2026-12-01 (15:21 JST), on macOS with Node.js v24.21.0 and npm 11.19.0: `npm run build` succeeded, `npm test` passed 239 tests in 25 files with 0 failures (shared 142 in 10 files, server 39 in 6, web 58 in 9), `npm audit` found 0 vulnerabilities, and the secret guard (`node scripts/secret-guard.mjs --all`) reported no findings. Details: [Testing report](testing-report.md). |
 | Property-based tests | fast-check with fixed seed 2026 and 300 runs per property, part of the shared suite that `npm test` runs. |
 | Live threat feeds | Implemented and off by default. Never run against the real services; the parsers are tested with fixture payloads. |
 | External AI | OpenAI provider implemented, never called, and not reachable from the UI, which never sends the opt-in. Anthropic is not implemented. |

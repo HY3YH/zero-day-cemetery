@@ -75,7 +75,9 @@ export function IntelligencePage() {
           <PanelHeader icon="alert" eyebrow="Official evidence state" title="Known-exploited queue" detail="Synthetic flags are visibly labeled and make no real-world claim."/>
           <div className="compact-record-list" id="known-title">{known.length ? known.map((record) => {
             const synthetic = record.provenance.some((source) => source.kind === 'synthetic-seed');
-            const label = record.isKev ? synthetic ? 'Synthetic KEV scenario' : 'CISA KEV' : 'Confirmed attributed evidence';
+            const label = record.isKev
+              ? synthetic ? 'Synthetic KEV scenario' : 'CISA KEV'
+              : synthetic ? 'Synthetic confirmed-evidence scenario' : 'Confirmed attributed evidence';
             return <article key={record.id}><div><strong>{record.id}</strong><span>{record.vendor} · {record.product}</span></div><div><b>{label}</b><span>Retrieved {formatTimestamp(record.provenance[0]?.retrievedAt ?? 'Unknown')} UTC</span></div></article>;
           }) : <EmptyState title="No known-exploited records" detail="No current record has KEV membership or confirmed attributed exploitation evidence." icon="shield"/>}</div>
         </Panel>

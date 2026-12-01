@@ -256,10 +256,10 @@ export const demoTasks: RemediationTask[] = [
 ];
 
 export const demoIntelSources: IntelSource[] = [
-  { id: 'nvd', name: 'NVD', purpose: 'CVE records and CVSS metrics', status: 'DEMO', recordCount: 48, lastRetrievedAt: DEMO_REFERENCE_TIME, url: 'https://nvd.nist.gov/', dataMode: 'synthetic', note: 'Live adapter unavailable; displaying synthetic records only.' },
-  { id: 'cisa-kev', name: 'CISA KEV', purpose: 'Authoritative known-exploited membership', status: 'DEMO', recordCount: 8, lastRetrievedAt: DEMO_REFERENCE_TIME, url: 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog', dataMode: 'synthetic', note: 'Membership flags are fictional and do not describe real exploitation.' },
-  { id: 'first-epss', name: 'FIRST EPSS', purpose: 'Probability estimates for exploitation activity', status: 'DEMO', recordCount: 44, lastRetrievedAt: DEMO_REFERENCE_TIME, url: 'https://www.first.org/epss/', dataMode: 'synthetic', note: 'Probabilities are deterministic demonstration values.' },
-  { id: 'osv', name: 'OSV', purpose: 'Open-source package advisories', status: 'DEMO', recordCount: 17, lastRetrievedAt: DEMO_REFERENCE_TIME, url: 'https://osv.dev/', dataMode: 'synthetic', note: 'Package relationships are local examples.' },
+  { id: 'nvd', name: 'NVD', purpose: 'CVE records and CVSS metrics', status: 'DEMO', recordCount: 48, lastRetrievedAt: null, url: 'https://nvd.nist.gov/', dataMode: 'synthetic', note: 'Live adapter unavailable; displaying synthetic records only.' },
+  { id: 'cisa-kev', name: 'CISA KEV', purpose: 'Authoritative known-exploited membership', status: 'DEMO', recordCount: 8, lastRetrievedAt: null, url: 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog', dataMode: 'synthetic', note: 'Membership flags are fictional and do not describe real exploitation.' },
+  { id: 'first-epss', name: 'FIRST EPSS', purpose: 'Probability estimates for exploitation activity', status: 'DEMO', recordCount: 44, lastRetrievedAt: null, url: 'https://www.first.org/epss/', dataMode: 'synthetic', note: 'Probabilities are deterministic demonstration values.' },
+  { id: 'osv', name: 'OSV', purpose: 'Open-source package advisories', status: 'DEMO', recordCount: 17, lastRetrievedAt: null, url: 'https://osv.dev/', dataMode: 'synthetic', note: 'Package relationships are local examples.' },
 ];
 
 export const demoAuditEvents: AuditEvent[] = [

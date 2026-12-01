@@ -62,7 +62,8 @@ export function OfficialStateBadge({ state }: { state: OfficialState }) {
 }
 
 export function DataModeBadge({ mode }: { mode: DataMode }) {
-  return <Badge tone={mode === 'live' ? 'success' : mode === 'cached' ? 'cyan' : 'warning'}>{mode === 'synthetic' ? 'Synthetic demo' : mode === 'cached' ? 'Cached live' : 'Live source'}</Badge>;
+  const label = mode === 'synthetic' ? 'Synthetic demo' : mode === 'cached' ? 'Cached live' : mode === 'local' ? 'Local records' : 'Live source';
+  return <Badge tone={mode === 'live' ? 'success' : mode === 'cached' ? 'cyan' : mode === 'local' ? 'neutral' : 'warning'}>{label}</Badge>;
 }
 
 export function MetricCard({ label, value, detail, icon, tone = 'ecto' }: { label: string; value: string | number; detail: string; icon: IconName; tone?: 'ecto' | 'violet' | 'ember' | 'cyan' }) {

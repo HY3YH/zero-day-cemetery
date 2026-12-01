@@ -1,10 +1,10 @@
 # Completion checklist
 
-`[x]` means direct evidence exists in the code, the tests, or the final test gate (2026-12-01, 12:48 JST). `[ ]` means a gap or pending work. Evidence details are in the [testing report](testing-report.md), [security limitations](security-limitations.md), and [Kiro development evidence](kiro-development-evidence.md).
+`[x]` means direct evidence exists in the code, the tests, or the final test gate (2026-12-01, 15:21 JST). `[ ]` means a gap or pending work. Evidence details are in the [testing report](testing-report.md), [security limitations](security-limitations.md), and [Kiro development evidence](kiro-development-evidence.md).
 
 ## Current verdict
 
-- **Offline local demo:** ready, with the gaps below disclosed. Build, tests, audit, and the secret guard scan passed at the final gate (2026-12-01, 12:48 JST).
+- **Offline local demo:** ready, with the gaps below disclosed. Build, tests, audit, and the secret guard scan passed at the final gate (2026-12-01, 15:21 JST).
 - **Hosted static demo:** published as a browser-only build with synthetic data only (see [Publishing](#publishing)).
 - **Hackathon submission:** not complete. The demo video, the Devpost form, and team details are pending.
 - **Not ready** for internet exposure or real vulnerability data without the steps in [Installation](installation.md).
@@ -24,18 +24,18 @@ The final gate covered each checked item below.
 - [x] Control-based simulator strategies never weaken a stronger existing control (`packages/server/tests/simulation.test.ts`).
 - [x] `npm run dev`, `npm run dev:server`, and `npm run seed` build `@zdc/shared` first, so a fresh clone needs only `npm install` and `npm run dev`.
 - [x] Secret guard hook and script (`.kiro/hooks/secret-guard-before-publish.json`, `scripts/secret-guard.mjs`). The `--all` scan ran at the final gate (see [Publishing](#publishing)). Hook runs are not logged.
-- [ ] A recorded review run of the custom agent `evidence-integrity-reviewer` (`.kiro/agents/`). No review output is saved yet.
+- [x] A recorded review run of the custom agent `evidence-integrity-reviewer` (`.kiro/agents/`): first verdict BLOCK, 10 of 12 findings fixed, results in the [testing report](testing-report.md#evidence-integrity-review).
 
 ## Documentation
 
 - [x] Every document R10.4 requires exists: README, architecture, decisions, threat model, data sources, API, installation, user manual, security limitations, testing report, submission draft, storyboard, Kiro evidence, and traceability matrix.
 - [x] The testing report lists executed commands with results, and a separate "Not executed" list.
 - [x] Known gaps are documented in [security limitations](security-limitations.md) and under "Known gaps" in `.kiro/specs/zero-day-cemetery/tasks.md`.
-- [ ] Traceability matrix rewritten to the as-built state. It still describes the pre-implementation snapshot.
+- [x] Traceability matrix rewritten to the as-built state: 57 criteria, 17 verified, 36 partial, 4 implemented.
 - [x] `tasks.md` updated for the 2026-12-01 additions: its "Last verified" line records the final gate, and task 1.5 lists all three hooks.
-- [ ] Every image the README embeds exists in `docs/screenshots/` and shows synthetic labels.
+- [x] Every image the README embeds exists in `docs/screenshots/` and shows synthetic labels (regenerated with CVE-2099 IDs on 2026-12-01).
 - [ ] All docs checked against the code after the 2026-12-01 changes.
-- [ ] An evidence-integrity review of the README, docs, and UI copy, with its verdict recorded.
+- [x] An evidence-integrity review of the README, docs, and UI copy, with its verdict recorded. A second run after the fixes is still pending.
 - [x] The reviewer's reference facts use the 2099 ID range (`.kiro/agents/evidence-integrity-reviewer.md`).
 - [ ] Every `[AUTHOR: …]` and `[YOUTUBE URL]` placeholder replaced.
 
@@ -126,12 +126,12 @@ The final gate covered each checked item below.
 
 ## Automated validation
 
-- [x] Final gate on 2026-12-01 (12:48 JST), macOS, Node.js v24.21.0, npm 11.19.0: `npm run build` exited 0, `npm test` passed 236 tests in 24 files with 0 failures (shared 142 in 10 files, server 39 in 6, web 55 in 8), `npm audit` found 0 vulnerabilities, and the secret guard (`node scripts/secret-guard.mjs --all`) reported no findings.
+- [x] Final gate on 2026-12-01 (15:21 JST), macOS, Node.js v24.21.0, npm 11.19.0: `npm run build` exited 0, `npm test` passed 239 tests in 25 files with 0 failures (shared 142 in 10 files, server 39 in 6, web 58 in 9), `npm audit` found 0 vulnerabilities, and the secret guard (`node scripts/secret-guard.mjs --all`) reported no findings.
 - [x] API and UI smoke run in headless Chromium against the real API on a fresh synthetic seed.
 - [x] A regression test for each 2026-12-01 fix. The tests for the earlier fixes each failed when their defect was reintroduced. The two fixes made right before the final gate have regression tests in `api.test.ts` and `simulation.test.ts`.
 - [x] Exhaustive tables for remediation transitions, CVSS and EPSS boundaries, and KEV × evidence.
 - [x] The gate re-run with all 2026-12-01 changes, including the property-based tests.
-- [ ] The testing report updated with the final gate.
+- [x] The testing report updated with the final gate.
 - [ ] The Playwright end-to-end suite. A config and two smoke specs exist, and the specs expect the API to be down.
 - [ ] Automated accessibility checks with axe.
 - [ ] Production security headers and CORS rechecked after the 2026-12-01 fixes. They were checked in an earlier cycle only.
@@ -145,7 +145,7 @@ The final gate covered each checked item below.
 - [ ] Reduced motion from both the OS setting and the in-app toggle.
 - [ ] Humor off keeps the same operational information.
 - [ ] Mobile layouts in both orientations.
-- [ ] Hosted static demo walkthrough in a desktop and a mobile browser.
+- [ ] Hosted static demo walkthrough on a mobile browser. The desktop path was run automatically in headless Chromium against the public URL.
 - [ ] A rehearsal of the [demo storyboard](demo-storyboard.md) against the published build.
 
 ## Security review
@@ -164,16 +164,16 @@ The final gate covered each checked item below.
 - [x] MIT `LICENSE` at the root; `.kiro/` is not in `.gitignore` and is committed.
 - [x] Static demo on GitHub Pages: <https://hy3yh.github.io/zero-day-cemetery/>. It is browser-only, uses synthetic data only, and is built with `VITE_STATIC_DEMO=true`.
 - [x] Secret guard script and its PreToolUse hook are in the repository.
-- [ ] GitHub shows the MIT license in the repository's About section.
+- [x] GitHub detects the MIT license (the repository API reports `MIT`), so it shows in the About section.
 - [ ] CI. It is not active because the publishing token lacks the `workflow` scope.
-- [x] A secret guard scan (`node scripts/secret-guard.mjs --all`) at the final gate: 156 files, no findings.
+- [x] A secret guard scan (`node scripts/secret-guard.mjs --all`) at the final gate and before each push: no findings.
 
 ## Submission (deadline: Friday, December 4, 2026, 2:00 PM Pacific Time)
 
 - [ ] Category chosen: `[AUTHOR: category]`.
 - [ ] Demo video under 3 minutes, public on YouTube, showing the app working, with no unlicensed music or trademarks.
 - [ ] Devpost text pasted from [Hackathon submission](hackathon-submission.md), including the link to the Kiro write-up.
-- [ ] Working app URL entered in the form. The static demo needs no credentials.
+- [ ] Working app URL (<https://hy3yh.github.io/zero-day-cemetery/>) entered in the form. The static demo needs no credentials.
 - [ ] Team members entered (teams of up to 3).
 - [ ] Confirmation that the project was built during the submission period (Oct 30 to Dec 4, 2026).
 - [ ] Bonus: a Social Blitz post with #KiroweenHackathon26, with its URL in the form.

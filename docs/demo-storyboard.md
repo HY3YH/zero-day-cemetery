@@ -23,7 +23,7 @@ Values come from the connected-mode check on a fresh seed (2026-12-01, JST) or f
 |---|---|---|
 | 1 | 0:00–0:10 | Hook |
 | 2 | 0:10–0:30 | The cemetery: banner, tombstones, legend, ghost |
-| 3 | 0:30–0:52 | CVE-2099-10131: severe, but not exploited |
+| 3 | 0:30–0:52 | CVE-2099-10131: severe, but no exploitation evidence |
 | 4 | 0:52–1:22 | "Sort graves by", then CVE-2099-10399 |
 | 5 | 1:22–1:44 | Zombie Outbreak Simulator |
 | 6 | 1:44–1:58 | AI Gravedigger |
@@ -52,7 +52,7 @@ Values come from the connected-mode check on a fresh seed (2026-12-01, JST) or f
 - **Narration:** "Every record here is synthetic, and the banner says so. Each vulnerability is a tombstone. The ornament is decoration. The text on the stone is the record: CVSS, EPSS, KEV, official state, and internal priority. The ghost jokes, but always adds an operational summary."
 - **Caption:** Ornaments are decoration · the text on each grave is the record
 
-### 3 · 0:30–0:52 · CVE-2099-10131: severe, but not exploited
+### 3 · 0:30–0:52 · CVE-2099-10131: severe, but no exploitation evidence
 
 - **Action:** click "Search by CVE ID…" and type `10131`. Click the grave (Enter works too). In the Evidence dossier, point at "Record summary", then "Internal priority", then scroll to "Provenance & retrieval". Press Escape: the dossier closes and focus returns to the grave.
 - **On screen:**
@@ -75,7 +75,7 @@ Values come from the connected-mode check on a fresh seed (2026-12-01, JST) or f
   - "Official evidence state": "Known Exploited".
   - "Affected assets & relationships": "Synthetic asset 049", "Internet".
   - Internal priority "80.56/100".
-- **Narration:** "Sort by CVSS, and the 10.0 graves lead. Sort by internal priority, and exploitation evidence, exposure, and asset criticality weigh in. CVE-2099-10399 has CVSS 1.7, low. Its synthetic KEV flag and confirmed synthetic evidence make it Known Exploited, and an internet-exposed asset lifts its priority to 80.56. In this demo, the KEV flag is a scenario flag, not CISA data."
+- **Narration:** "Sort by CVSS, and the 10.0 graves lead. Sort by internal priority, and exploitation evidence, exposure, and asset criticality weigh in. CVE-2099-10399 has CVSS 1.7, low. Its synthetic KEV flag and confirmed synthetic evidence make it Known Exploited, and an internet-exposed asset lifts its internal priority to 80.56. In this demo, the KEV flag is a scenario flag, not CISA data."
 - **Caption:** Low severity can still be urgent when evidence and exposure exist
 
 ### 5 · 1:22–1:44 · Zombie Outbreak Simulator
@@ -179,8 +179,8 @@ Values come from the connected-mode check on a fresh seed (2026-12-01, JST) or f
 | Time | Shot | Narration |
 |---|---|---|
 | 0:00–0:06 | Cemetery with the synthetic banner | "Zero-Day Cemetery: vulnerability triage where severity is never mistaken for exploitation." |
-| 0:06–0:20 | CVE-2099-10131 dossier | "CVSS 10, EPSS 99 percent, no KEV listing, no evidence: Watchlist, priority 48.32." |
-| 0:20–0:32 | CVE-2099-10399 dossier | "CVSS 1.7, but a synthetic KEV flag makes it Known Exploited, and an internet-exposed asset lifts its priority to 80.56." |
+| 0:06–0:20 | CVE-2099-10131 dossier | "CVSS 10, EPSS 99 percent, no KEV listing, no evidence: Watchlist, internal priority 48.32 out of 100." |
+| 0:20–0:32 | CVE-2099-10399 dossier | "CVSS 1.7, but a synthetic KEV flag makes it Known Exploited, and an internet-exposed asset lifts its internal priority to 80.56." |
 | 0:32–0:40 | Simulator result with its label | "A labeled what-if. Nothing is scanned or attacked." |
 | 0:40–0:54 | Failed verification and Reopened, a visible cut, then Verified and the Remediated grave | "Failed verification reopens the record. With evidence, it is remediated." |
 | 0:54–1:00 | End card | "Built with Kiro. Bury vulnerabilities before they rise." |

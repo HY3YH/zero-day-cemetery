@@ -30,7 +30,7 @@ The status line under **DEFENSIVE CONSOLE** in the sidebar and the banner above 
 
 **Browser sandbox.** In both browser modes, Patch Necromancer shows the notice **Browser sandbox**: "Changes stay in this browser tab and reset on reload. Nothing is saved to a server." Task transitions and new tasks follow the server's rules, including the evidence requirement. After each change, the notice **Sandbox change applied** names the new task status and official state. The cemetery, the metrics, and the Reports audit trail reflect sandbox changes until you reload.
 
-A connected database without synthetic records shows **LOCAL API CONNECTED** and, while live feeds are off, the banner **Cached intelligence mode**. Live feeds were not run during this project's verification. If you start the API after opening the page, reload the page.
+A connected database without synthetic records shows **LOCAL API CONNECTED** and the **Local records** badge while live feeds are off. Live feeds were not run during this project's verification. If you start the API after opening the page, reload the page.
 
 ## How to read the screen
 
@@ -43,7 +43,7 @@ Four kinds of information appear side by side. Keep them apart.
 | Synthetic record | Invented demo data with provenance `synthetic-seed` | **Synthetic demo** badge, "Synthetic record" at the foot of each grave, "Provenance & retrieval" |
 | Internal priority | A 0–100 product score from seven weighted factors. It is not CVSS and not EPSS | "Priority NN/100" and a band on graves, "Internal priority" in the dossier |
 
-**Data badges.** **Synthetic demo** marks invented records and data from a database that holds them. All three run modes show it for the demo data. **Cached live** marks real-source data served from the local cache. The header also shows it when the API is connected to a database without synthetic records while live feeds are off. **Live source** marks non-synthetic data from a real retrieval. With the demo data the app does not show **Live source**.
+**Data badges.** **Synthetic demo** marks invented records and data from a database that holds them. All three run modes show it for the demo data. **Local records** marks records you imported or entered, and a connected database without synthetic records while live feeds are off. **Cached live** marks feed data served from the local cache. **Live source** marks data whose provenance names one of the four feed adapters (NVD, CISA KEV, FIRST EPSS, OSV). With the demo data the app shows neither **Cached live** nor **Live source**.
 
 **The KEV rule.** Known Exploited requires CISA KEV membership or confirmed, attributed exploitation evidence. CVSS and EPSS never set it, however high they are. In the demo data, KEV flags are synthetic scenario flags, not real CISA KEV membership. The dossier's CISA KEV row reads "Synthetic KEV scenario only" for them, and the Threat Intelligence queue labels them "Synthetic KEV scenario". Generic JSON imports through the API cannot set KEV membership. Only the fixed CISA KEV adapter can.
 

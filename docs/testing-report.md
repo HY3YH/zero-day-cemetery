@@ -2,7 +2,7 @@
 
 ## Report status
 
-**Execution status: PASS (local, offline).** The production build, every automated suite, the dependency audit, and the secret guard passed at the final gate on 2026-12-01. After the gate, the demo path was run end to end in headless Chromium against the real API, and the static browser-only build was checked the same way. Live threat feeds and external AI were disabled on purpose. This report covers the offline, synthetic-data default only.
+**Execution status: PASS (local, offline).** The production build, every automated suite, the dependency audit, and the secret guard passed at the final gate on 2026-12-01. The demo path was also run end to end in headless Chromium against the real API. The static browser-only build was checked the same way, both locally and at its public URL after deployment. The project's custom evidence-integrity reviewer agent reviewed the judge-facing docs and UI copy, and the findings that mattered were fixed before the final gate. Live threat feeds and external AI were disabled on purpose. This report covers the offline, synthetic-data default only.
 
 Only executed checks are reported as PASS. Checks that were not run are listed under [Not executed](#not-executed).
 
@@ -10,7 +10,7 @@ Only executed checks are reported as PASS. Checks that were not run are listed u
 
 | Field | Value |
 |---|---|
-| Final gate time | 2026-12-01T03:48:53Z UTC (2026-12-01 12:48 JST) |
+| Final gate time | 2026-12-01T06:21:00Z UTC (2026-12-01 15:21 JST) |
 | Operating system | macOS (darwin) |
 | Node.js | v24.21.0 |
 | npm | 11.19.0 |
@@ -23,16 +23,16 @@ Only executed checks are reported as PASS. Checks that were not run are listed u
 
 | Command | Status | Result |
 |---|---|---|
-| `npm run build` (shared, then server, then web) | PASS | Exit 0. Shared and server `tsc`; web `tsc --noEmit` and `vite build`. Bundle: JS 465.19 kB (141.18 kB gzip), CSS 121.27 kB (27.31 kB gzip) |
-| `npm test` (all workspaces) | PASS | **236 passed, 0 failed, in 24 files**: shared 142 (10 files), server 39 (6 files), web 55 (8 files) |
+| `npm run build` (shared, then server, then web) | PASS | Exit 0. Shared and server `tsc`; web `tsc --noEmit` and `vite build`. Bundle: JS 465.53 kB (141.33 kB gzip), CSS 121.27 kB (27.31 kB gzip) |
+| `npm test` (all workspaces) | PASS | **239 passed, 0 failed, in 25 files**: shared 142 (10 files), server 39 (6 files), web 58 (9 files) |
 | `npm audit` | PASS | `found 0 vulnerabilities` |
-| `node scripts/secret-guard.mjs --all` | PASS | 156 files scanned, no secrets or local paths found |
+| `node scripts/secret-guard.mjs --all` | PASS | 157 files scanned, no secrets or local paths found |
 
 An earlier cycle on 2026-12-01 also booted the compiled server (`node dist/index.js`) and checked the production security headers and the CORS allowlist. That check was not repeated after the later fixes, which did not touch the security middleware.
 
 ## Demo path in the browser, connected to the real API
 
-Run on 2026-12-01 at 13:53 JST (AI Gravedigger at 14:26 JST) with `tsx src/index.ts` on a freshly seeded database and the Vite dev server. All values are synthetic.
+Run on 2026-12-01 at 13:53 JST (AI Gravedigger at 14:26 JST) with `tsx src/index.ts` on a freshly seeded database and the Vite dev server. All values are synthetic. The later fixes changed labels for non-synthetic records and demo source cards only; the seeded demo path below does not use either.
 
 | Step | Status | Observed |
 |---|---|---|
@@ -50,7 +50,7 @@ Run on 2026-12-01 at 13:53 JST (AI Gravedigger at 14:26 JST) with `tsx src/index
 
 ## Static browser-only build
 
-Built with `VITE_STATIC_DEMO=true npm run build --workspace @zdc/web -- --base=/zero-day-cemetery/`, served by `vite preview` on 2026-12-01 at about 14:27 JST.
+Built after the final gate with `export VITE_STATIC_DEMO=true && npm run build --workspace @zdc/web -- --base=/zero-day-cemetery/` and served by `vite preview`, on 2026-12-01 at about 15:25 JST.
 
 | Check | Status | Observed |
 |---|---|---|
@@ -62,15 +62,45 @@ Built with `VITE_STATIC_DEMO=true npm run build --workspace @zdc/web -- --base=/
 | Network | PASS | 0 API requests and 0 cross-origin requests during the whole run |
 | Errors | PASS | No page errors or console errors |
 
+## Publication and hosted demo
+
+| Item | Status | Observed |
+|---|---|---|
+| Public repository | PASS | https://github.com/HY3YH/zero-day-cemetery, first commit `4bec1e2` on `main`, pushed 2026-12-01. GitHub reports visibility public, default branch `main`, and license MIT |
+| Secret guard before publishing | PASS | `node scripts/secret-guard.mjs --all` ran before each push with no findings |
+| Excluded from the push | Noted | `.github/workflows/` stays local: the publishing token lacks GitHub's `workflow` scope |
+| Hosted demo | PASS | https://hy3yh.github.io/zero-day-cemetery/ serves the static build from the `gh-pages` branch. GitHub reports the Pages status as built |
+| Hosted demo in a browser | PASS | The checks in [Static browser-only build](#static-browser-only-build) were run against the public URL after deployment: HTTP 200, STATIC BROWSER DEMO, 48 graves, sandbox reopen, simulator label, 0 API and 0 cross-origin requests, no page errors |
+
+## Evidence integrity review
+
+On 2026-12-01 the custom Kiro agent `evidence-integrity-reviewer` (`.kiro/agents/evidence-integrity-reviewer.md`, read-only) reviewed 15 judge-facing files: the README, the submission, storyboard, blog, social, user manual, testing report, and Kiro evidence docs, the cemetery, simulator, remediation, and intelligence pages, the app shell, and the ghost and sandbox modules. Its verdict was **BLOCK: 2 blockers, 2 majors, 8 minors**.
+
+| Finding | Severity | Resolution |
+|---|---|---|
+| F1 Imported and other non-feed records were labeled "Live source"; a feed-less database was labeled "Cached live" | Blocker | Fixed. Only the four feed adapters' provenance counts as live; imports show "Local records". Test: `packages/web/src/lib/provenance-label.test.ts` |
+| F2 In browser and hosted-demo modes, source cards showed a retrieval time for sources nothing contacted | Blocker | Fixed. Demo sources show "Never retrieved". Test in the same file |
+| F3 The submission text implied CVSS and EPSS made a record "Critical" | Major | Wording fixed. The underlying browser-demo state issue is open as G11 |
+| F4 The testing report had no publication entry, and CI status was unclear | Major | Fixed: [Publication and hosted demo](#publication-and-hosted-demo) |
+| F5 A README alt text described a banner the image did not show | Minor | Fixed; the overview screenshot with the banner was added |
+| F6, F7 Two sentences overstated when or how tests were checked | Minor | Fixed in the blog draft and the Kiro evidence doc |
+| F8, F9 Storyboard said "not exploited" and "priority" without "internal" | Minor | Fixed |
+| F10 The priority band "High" reuses a CVSS severity word | Minor | Open as G12 |
+| F11 The confirmed-evidence label in the known-exploited queue ignored synthetic provenance | Minor | Fixed |
+| F12 The simulator preview said it would "validate the current controls" | Minor | Fixed |
+
+The reviewer was not re-run after the fixes, so no PASS verdict is claimed. The two blocker fixes are covered by tests that failed when the old behavior was put back.
+
 ## Regression tests added on 2026-12-01
 
 | Test | Defect it guards against | Failed before the fix? |
 |---|---|---|
-| `packages/server/tests/api.test.ts` › lists each asset with the sorted CVE IDs linked to it | `GET /api/assets` returned no vulnerability IDs, so Asset Inventory showed no relationships with the API running (gap G4) | Yes, checked by reintroducing the defect |
-| `packages/web/src/connected-mode.test.tsx` › replaces browser fallback tasks with persisted API tasks and keeps the synthetic label | Patch Necromancer kept the browser demo tasks after the API answered, so transitions targeted task IDs the server does not have; the board badge said "Live source" for synthetic data | Yes |
+| `packages/server/tests/api.test.ts` › lists each asset with the sorted CVE IDs linked to it | `GET /api/assets` returned no vulnerability IDs, so Asset Inventory showed no relationships with the API running (gap G4) | Written with the fix. The matching web test below was checked by reintroducing the defect |
+| `packages/web/src/connected-mode.test.tsx` › replaces browser fallback tasks with persisted API tasks and keeps the synthetic label | Patch Necromancer kept the browser demo tasks after the API answered, so transitions targeted task IDs the server does not have; the board badge said "Live source" for synthetic data | Yes, checked by reintroducing the defect |
 | Same file › shows the vulnerability IDs the API links to each asset | Asset Inventory ignored the API response after first showing fallback data | Yes |
 | Same file › says a source was never retrieved instead of showing a placeholder time | Sources that never returned data showed an invented "Retrieved" time | Yes |
 | Same file › moves focus to the main region without leaving the current page | The skip link changed the URL hash and routed every page back to the cemetery | Yes |
+| `packages/web/src/lib/provenance-label.test.ts` (3 tests) | Reviewer findings F1 and F2 | Yes, checked by reintroducing both defects |
 | `packages/server/tests/api.test.ts` › requires new evidence to close a task after a failed verification | The stored failure text satisfied the evidence check, so a task could move from VERIFYING to VERIFIED without new evidence | Written with the fix; not run against the old code |
 | `packages/server/tests/simulation.test.ts` › control-based strategies › never weaken a stronger existing control | The control bonus was capped at 95%, so with a 98% control the "Compensating control" outcome was worse than the baseline. Found by the property-based-testing sub-agent | Written with the fix; not run against the old code |
 | `packages/server/tests/simulation.test.ts` and `packages/web/src/lib/simulation-mapping.test.ts` | G1: simulator strategies meant different things in API and browser modes | Written with the fix |
@@ -106,7 +136,7 @@ Built with `VITE_STATIC_DEMO=true npm run build --workspace @zdc/web -- --base=/
 | `security.test.ts` | KEV and confirmed-evidence import forgery rejected, unknown fields rejected, report minimization, bearer-token gate, no secret echo |
 | `simulation.test.ts` | One model profile per strategy, risk acceptance equals the baseline, determinism, reduction bounds, label on every strategy, control bonus never weakens a control |
 
-### `@zdc/web`: 55 tests, 8 files
+### `@zdc/web`: 58 tests, 9 files
 
 | File | Focus |
 |---|---|
@@ -114,6 +144,7 @@ Built with `VITE_STATIC_DEMO=true npm run build --workspace @zdc/web -- --base=/
 | `connected-mode.test.tsx` | API data replacing fallback data, synthetic labels, asset IDs, "Never retrieved", skip link behavior |
 | `cemetery-ui.test.tsx` | Sorting, quick filters, synthetic labels on every grave, the legend, the first-visit card, humor off |
 | `sandbox.test.tsx` | Browser sandbox transitions and official states, static demo mode with no network calls |
+| `lib/provenance-label.test.ts` | Only feed adapters count as live provenance; demo source cards show no retrieval time |
 | `lib/simulation-mapping.test.ts` | Strategy mapping, response mapping, browser model parity with the API |
 | `lib/audit-format.test.ts` | Readable audit actions and details; raw values kept in exports |
 | `lib/fallback.test.ts` | Deterministic browser simulation and AI fallback; synthetic offline records |
@@ -127,17 +158,20 @@ Built with `VITE_STATIC_DEMO=true npm run build --workspace @zdc/web -- --base=/
 - `npm ci` from a fresh clone, and any run on Windows or Linux.
 - Live NVD, CISA KEV, FIRST EPSS, or OSV requests.
 - External AI provider requests.
-- CI on GitHub (the workflows are not pushed).
+- CI on GitHub. The workflow files in `.github/workflows/` exist only locally and are not in the published repository.
+- A second run of the evidence-integrity reviewer after its findings were fixed.
 
 ## Known gaps that affect interpretation
 
 - **G2:** priority category thresholds differ (shared 25/50/75; server and web 35/60/80).
 - **G3:** the server mostly runs its own compatible priority implementation, so the shared property tests do not cover that path directly.
 - **G5:** the web package keeps its own copies of the domain rules for the browser fallback and the sandbox.
+- **G11:** the 48 browser records keep fixed official states, so a record with an active demo task shows its evidence state until a sandbox change derives it.
+- **G12:** the internal priority band "High" reuses a CVSS severity word.
 - The UI loads the first 48 records only; there is no pagination.
 
 Details are in [Security limitations](security-limitations.md) and `.kiro/specs/zero-day-cemetery/tasks.md`.
 
 ## Release decision
 
-**Cleared for offline local demonstration, the static browser demo, and hackathon submission, with the gaps above disclosed.** Not cleared for internet exposure of the API or for real vulnerability data without the steps in [Installation](installation.md).
+**Cleared for offline local demonstration, the public static browser demo, and hackathon submission, with the gaps above disclosed.** Not cleared for internet exposure of the API or for real vulnerability data without the steps in [Installation](installation.md).

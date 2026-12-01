@@ -23,11 +23,11 @@ CVSS rates technical severity. FIRST's EPSS estimates the probability of exploit
 
 Zero-Day Cemetery is a local-first tool for vulnerability triage, prioritization, and remediation tracking. Each vulnerability is a tombstone with fog, state ornaments, and ghost commentary, and the theme never changes the data. Every grave keeps the **official evidence state**, such as Watchlist or Known Exploited, apart from the **fictional presentation**, which the dossier calls "A visual theme. It is not security evidence." The **internal priority** (0–100) is labeled "Product score, separate from CVSS and EPSS", and every simulator result says "Hypothetical simulation — not exploitation evidence."
 
-![Cemetery Overview in local API mode with the synthetic-data banner and ghost commentary. All records are synthetic.](https://raw.githubusercontent.com/HY3YH/zero-day-cemetery/main/docs/screenshots/cemetery.png)
+![Tombstone graves in local API mode, ranked by internal priority. KEV flags read "synthetic flag" and every stone ends with "Synthetic record".](https://raw.githubusercontent.com/HY3YH/zero-day-cemetery/main/docs/screenshots/cemetery.png)
 
 ## Three moments from the demo
 
-We checked these values against the local API on 2026-12-01 (JST), before the ID change below.
+These values match the testing report's connected-mode run on 2026-12-01 (13:53 JST), after the ID change below.
 
 ### 1. CVSS 10 and EPSS 99%, yet only Watchlist
 
@@ -77,7 +77,7 @@ The JSON import route also rejects `isKev: true`.
 
 **Property-based tests.** The fast-check properties use a fixed seed and 300 runs each, so every run sees the same inputs. P1 checks R4.6 over random CVSS, EPSS, severity, and exposure values. P4 checks that raising one risk factor never lowers the internal priority.
 
-**Regression tests that failed first.** The G4 fix and each connected-mode fix came with a regression test that failed when its defect was put back. At the final gate (2026-12-01, 12:48 JST), `npm run build` exited 0, `npm test` passed 236 tests in 24 files with 0 failures, `npm audit` found 0 vulnerabilities, and the secret guard reported no findings.
+**Regression tests that failed first.** Each connected-mode fix came with a regression test, and each of those tests failed when its defect was put back. The other fixes got regression tests written alongside them. At the final gate (2026-12-01, 15:21 JST), `npm run build` exited 0, `npm test` passed 239 tests in 25 files with 0 failures, `npm audit` found 0 vulnerabilities, and the secret guard reported no findings.
 
 We did not use MCP servers or Kiro powers.
 

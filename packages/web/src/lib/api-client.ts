@@ -144,18 +144,29 @@ function inventoryVulnerabilityIds(value: unknown): string[] {
     .filter((id) => CVE_PATTERN.test(id));
 }
 
+// Provenance names written by the fixed feed adapters in packages/server/src/adapters/.
+const FEED_SOURCE_NAMES = new Set(['NVD', 'CISA KEV', 'FIRST EPSS', 'OSV']);
+
+/**
+ * Only the fixed feed adapters produce "live" provenance. Imports and other local records keep a
+ * local label, so the UI never claims a live retrieval that the provenance does not show.
+ */
+export function provenanceKind(sourceName: string, syntheticFlag: boolean): Vulnerability['provenance'][number]['kind'] {
+  if (syntheticFlag || sourceName.toLowerCase().includes('synthetic')) return 'synthetic-seed';
+  return FEED_SOURCE_NAMES.has(sourceName.trim()) ? 'live' : 'local-import';
+}
+
 function mapProvenance(value: unknown): Vulnerability['provenance'][number] {
   const item = record(value, 'provenance');
   const sourceName = text(item.sourceName, 'provenance.sourceName');
   const retrievedAt = isoTimestamp(item.retrievedAt);
-  const synthetic = item.synthetic === true || sourceName.toLowerCase().includes('synthetic');
   return {
     sourceName,
     sourceRecordId: text(item.sourceRecordId, 'provenance.sourceRecordId'),
     ...(safeHttpsUrl(item.sourceUrl) ? { sourceUrl: safeHttpsUrl(item.sourceUrl) } : {}),
     retrievedAt,
     updatedAt: isoTimestamp(item.updatedAt, retrievedAt),
-    kind: synthetic ? 'synthetic-seed' : 'live',
+    kind: provenanceKind(sourceName, item.synthetic === true),
   };
 }
 
@@ -436,10 +447,9 @@ function mapAiResponse(value: unknown, vulnerability: Vulnerability, mode: AiMod
       ...(safeHttpsUrl(citation.sourceUrl) ? { sourceUrl: safeHttpsUrl(citation.sourceUrl) } : {}),
     };
   });
-  const syntheticEvidence = vulnerability.provenance.some((source) => source.kind === 'synthetic-seed');
   return {
     provider: text(item.provider, 'AI provider'),
-    dataMode: syntheticEvidence ? 'synthetic' : 'live',
+    dataMode: inferredMode([vulnerability]),
     generatedAt: isoTimestamp(item.generatedAt),
     title: `${mode === 'EXECUTIVE' ? 'Executive brief' : mode === 'REMEDIATION' ? 'Remediation plan' : mode === 'EVIDENCE' ? 'Evidence review' : 'Analyst explanation'} · ${vulnerability.id}`,
     summary: answer.split('\n').find((line) => line.trim().length > 0)?.slice(0, 500) ?? vulnerability.summary,
@@ -488,10 +498,11 @@ async function requestJson(path: string, init: RequestInit = {}): Promise<unknow
 async function localDataMode(): Promise<DataMode> {
   // Assets, tasks, audit events, and source health carry no provenance of their own. Label them
   // the way the shell banner does: if the local database holds synthetic seed records, they are
-  // demonstration data. An unreadable health check stays conservative.
+  // demonstration data; otherwise they are local records. An unreadable health check stays
+  // conservative.
   try {
     const payload = record(await requestJson('/api/health'), 'health');
-    return finite(payload.syntheticRecords, 'health.syntheticRecords', 0) > 0 ? 'synthetic' : 'live';
+    return finite(payload.syntheticRecords, 'health.syntheticRecords', 0) > 0 ? 'synthetic' : 'local';
   } catch {
     return 'synthetic';
   }
@@ -507,9 +518,11 @@ function sandboxResult(outcome: SandboxOutcome): ApiResult<RemediationTask> {
 }
 
 function inferredMode(vulnerabilities: Vulnerability[]): DataMode {
-  return vulnerabilities.length > 0 && vulnerabilities.every((item) => item.provenance.some((source) => source.kind === 'synthetic-seed'))
-    ? 'synthetic'
-    : 'live';
+  if (vulnerabilities.length > 0 && vulnerabilities.every((item) => item.provenance.some((source) => source.kind === 'synthetic-seed'))) return 'synthetic';
+  const kinds = new Set(vulnerabilities.flatMap((item) => item.provenance.map((source) => source.kind)));
+  if (kinds.has('live')) return 'live';
+  if (kinds.has('cached-live')) return 'cached';
+  return 'local';
 }
 
 function dueDateForServer(value: string): string {
@@ -544,7 +557,8 @@ export const apiClient = {
     try {
       const payload = record(await requestJson('/api/health'), 'health');
       const syntheticRecords = Math.max(0, Math.round(finite(payload.syntheticRecords, 'health.syntheticRecords', 0)));
-      const mode: DataMode = syntheticRecords > 0 ? 'synthetic' : payload.mode === 'OFFLINE' ? 'cached' : 'live';
+      // With feeds off, a database without synthetic records holds local records, not a feed cache.
+      const mode: DataMode = syntheticRecords > 0 ? 'synthetic' : payload.mode === 'OFFLINE' ? 'local' : 'live';
       return {
         data: {
           online: true,

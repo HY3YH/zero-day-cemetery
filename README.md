@@ -9,12 +9,15 @@ Built with Kiro for Kiroween 2026.
 - **Live demo:** <https://hy3yh.github.io/zero-day-cemetery/>. A static, browser-only build with synthetic data only. It makes no API, feed, or AI requests, and remediation changes run in a browser sandbox that resets on reload.
 - **Demo video:** [YOUTUBE URL]
 
-**Status:** working local-first app. At the final gate on 2026-12-01 (12:48 JST), on macOS with Node.js v24.21.0 and npm 11.19.0, `npm run build` succeeded, `npm test` passed 236 tests in 24 files with 0 failures (shared 142 in 10 files, server 39 in 6, web 55 in 8), `npm audit` reported 0 known vulnerabilities, and the secret guard (`node scripts/secret-guard.mjs --all`) reported no findings. The [testing report](docs/testing-report.md) has the details and lists what was not run.
+**Status:** working local-first app. At the final gate on 2026-12-01 (15:21 JST), on macOS with Node.js v24.21.0 and npm 11.19.0, `npm run build` succeeded, `npm test` passed 239 tests in 25 files with 0 failures (shared 142 in 10 files, server 39 in 6, web 58 in 9), `npm audit` reported 0 known vulnerabilities, and the secret guard (`node scripts/secret-guard.mjs --all`) reported no findings. The [testing report](docs/testing-report.md) has the details and lists what was not run.
 
 ## Screenshots
 
-![Cemetery Overview with the synthetic-data banner and ghost commentary](docs/screenshots/cemetery.png)
-*Cemetery Overview in local API mode, graves ranked by internal priority. All records are synthetic.*
+![Cemetery Overview with the synthetic-data banner, the first-visit guide, and the metrics](docs/screenshots/cemetery-overview.png)
+*Cemetery Overview in local API mode: the banner says the data is synthetic, and the first-visit card suggests three things to try.*
+
+![Tombstone graves ranked by internal priority; KEV flags read "synthetic flag"](docs/screenshots/cemetery.png)
+*Tombstones ranked by internal priority. Each stone states CVSS, EPSS, KEV, and the official state as text, and ends with "Synthetic record".*
 
 ![Evidence dossier for CVE-2099-10131](docs/screenshots/evidence-dossier.png)
 *Evidence dossier for synthetic record CVE-2099-10131: CVSS 10.0 and EPSS 99%, yet official state Watchlist, because it has no KEV flag or confirmed evidence.*

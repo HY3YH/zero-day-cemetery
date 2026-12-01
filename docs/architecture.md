@@ -671,7 +671,7 @@ Multi-tenant identity, internet-facing hardening, centralized authorization, hig
 
 ### Verification status
 
-- Final gate, 2026-12-01 (12:48 JST), on macOS with Node.js v24.21.0 and npm 11.19.0: `npm run build` exited 0, `npm test` passed 236 tests in 24 files with 0 failures (shared 142 in 10 files, server 39 in 6, web 55 in 8), `npm audit` found 0 vulnerabilities, and the secret guard (`node scripts/secret-guard.mjs --all`) reported no findings. The [Testing report](testing-report.md) has the details.
+- Final gate, 2026-12-01 (15:21 JST), on macOS with Node.js v24.21.0 and npm 11.19.0: `npm run build` exited 0, `npm test` passed 239 tests in 25 files with 0 failures (shared 142 in 10 files, server 39 in 6, web 58 in 9), `npm audit` found 0 vulnerabilities, and the secret guard (`node scripts/secret-guard.mjs --all`) reported no findings. The [Testing report](testing-report.md) has the details.
 - The demo path ran in headless Chromium against the real API on a fresh seed.
 - Not executed: the Playwright suite, axe, manual keyboard, screen-reader, zoom, contrast, and mobile review, live feed requests, external AI requests, a clean-clone `npm ci`, and runs on Windows or Linux. No CI runs on GitHub.
 

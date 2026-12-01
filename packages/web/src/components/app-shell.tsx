@@ -51,7 +51,8 @@ export function AppShell({ page, navigate, children }: { page: PageId; navigate:
   // The hosted static build never checks for an API, so its labels do not wait for one.
   const staticDemo = isStaticDemo();
   const checkingConnection = !staticDemo && connection.isLoading;
-  const mode = staticDemo ? 'synthetic' : connection.data?.mode ?? 'cached';
+  // Until the health check answers, the pages show the labeled browser records.
+  const mode = staticDemo ? 'synthetic' : connection.data?.mode ?? 'synthetic';
   const apiConnected = !staticDemo && connection.data?.connected === true;
   const consoleStatus = staticDemo
     ? 'STATIC BROWSER DEMO'

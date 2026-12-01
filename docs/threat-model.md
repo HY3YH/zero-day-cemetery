@@ -278,7 +278,7 @@ The design-time plan listed the evidence below. Status on 2026-12-01 (JST):
 | Prompt-injection fixtures proving source text cannot alter provider instructions | Partial. The local provider and the shared ghost commentary are tested; the external prompt is not |
 | Lifecycle and atomic-audit tests for all valid and invalid transitions | Partial. Shared tests cover all 36 status pairs, the API lifecycle with its 400 and 409 cases was exercised on 2026-12-01 (JST), and a server test requires new evidence to close a task after a failed verification. No failure-injection test for audit atomicity |
 | Synthetic, official, and simulation label checks in UI and exports | Partial. Web tests check the synthetic labels, the simulator label, and the separation on each grave; server tests check report minimization |
-| Clean dependency install, build, test, and audit outputs | Passed in the final gate on 2026-12-01 (12:48 JST): build exit 0, 236 tests in 24 files with 0 failures, `npm audit` 0 vulnerabilities, and no secret guard findings. A clean-clone `npm ci` was not re-run |
+| Clean dependency install, build, test, and audit outputs | Passed in the final gate on 2026-12-01 (15:21 JST): build exit 0, 239 tests in 25 files with 0 failures, `npm audit` 0 vulnerabilities, and no secret guard findings. A clean-clone `npm ci` was not re-run |
 | Manual review of keyboard use, reduced motion, source freshness, and misleading claims | Not done. A read-only `evidence-integrity-reviewer` agent exists for docs and UI copy; it does not replace manual review |
 
 Commands, counts, environment, and results of every executed check are in the [Testing report](testing-report.md).

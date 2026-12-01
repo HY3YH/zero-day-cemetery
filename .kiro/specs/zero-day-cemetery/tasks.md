@@ -2,7 +2,7 @@
 
 Statuses: `[ ]` queued, `[-]` partial, `[x]` complete, `[!]` blocked.
 
-**Last verified (2026-12-01 12:48 JST, local, offline):** `npm run build` PASS · `npm test` 236/236 PASS in 24 files (shared 142, server 39, web 55) · `npm audit` 0 vulnerabilities · `node scripts/secret-guard.mjs --all` clean. Evidence: `docs/testing-report.md`.
+**Last verified (2026-12-01 15:21 JST, local, offline):** `npm run build` PASS · `npm test` 239/239 PASS in 25 files (shared 142, server 39, web 58) · `npm audit` 0 vulnerabilities · `node scripts/secret-guard.mjs --all` clean. Published: https://github.com/HY3YH/zero-day-cemetery and https://hy3yh.github.io/zero-day-cemetery/ (live demo verified in a browser). Evidence: `docs/testing-report.md`.
 
 ## Phase 1 — Spec and engineering foundation
 
@@ -68,7 +68,8 @@ Statuses: `[ ]` queued, `[-]` partial, `[x]` complete, `[!]` blocked.
 
 - [x] 8.1 README, installation guide, and user manual rewritten to the as-built state.
 - [x] 8.2 Architecture, ADRs (incl. ADR-013), threat model, sources, API docs, limitations updated to as-built.
-- [-] 8.3 Testing report updated with real results. Traceability matrix rewrite in progress.
+- [x] 8.3 Testing report updated with real results; traceability matrix rewritten as built (57 criteria: 17 verified, 36 partial, 4 implemented).
+- [x] 8.3a Evidence-integrity review with the custom agent: first verdict BLOCK (2 blockers, 2 majors, 8 minors); 10 findings fixed, 2 minor findings open (see testing report).
 - [x] 8.4 Hackathon submission draft, 2:50 demo storyboard, blog draft, social posts.
 - [x] 8.5 Kiro development evidence and completion checklist.
 - [x] 8.6 Public repository (MIT) and static GitHub Pages demo with a browser sandbox.
@@ -87,6 +88,8 @@ Statuses: `[ ]` queued, `[-]` partial, `[x]` complete, `[!]` blocked.
 - **G8 Errors.** Some framework-level 4xx errors (malformed JSON, rate-limit ban) return 500; a same-status PATCH (notes only) returns 409.
 - **G9 Validation not run.** Playwright, axe, manual accessibility review, live feeds, external AI.
 - **G10 CI.** Workflows exist locally in `.github/workflows/` but are not pushed: the publishing token lacks the `workflow` scope.
+- **G11 Browser demo states.** The 48 browser records keep fixed official states, so a record with an active demo task (for example CVE-2099-12000 with task-001) shows its evidence state instead of Remediation In Progress until a sandbox change derives it.
+- **G12 Priority band wording.** The internal priority band "High" reuses a CVSS severity word, and the dossier's severity badge is not prefixed with "CVSS" (reviewer finding F10).
 
 ## Handoff — remaining work in priority order
 

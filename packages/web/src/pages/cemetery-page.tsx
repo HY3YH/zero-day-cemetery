@@ -319,7 +319,7 @@ function DetailDrawer({ vulnerability, onClose }: { vulnerability: Vulnerability
               <button type="button" className="icon-button" aria-label="Close vulnerability details" onClick={closeAndRestore} autoFocus><Icon name="close"/></button>
             </header>
             <div className="drawer-body">
-              <div className="flex flex-wrap gap-2"><SeverityBadge severity={vulnerability.severity}/><OfficialStateBadge state={vulnerability.officialState}/><DataModeBadge mode={vulnerability.provenance.some((item) => item.kind === 'synthetic-seed') ? 'synthetic' : vulnerability.provenance.some((item) => item.kind === 'cached-live') ? 'cached' : 'live'}/></div>
+              <div className="flex flex-wrap gap-2"><SeverityBadge severity={vulnerability.severity}/><OfficialStateBadge state={vulnerability.officialState}/><DataModeBadge mode={vulnerability.provenance.some((item) => item.kind === 'synthetic-seed') ? 'synthetic' : vulnerability.provenance.some((item) => item.kind === 'live') ? 'live' : vulnerability.provenance.some((item) => item.kind === 'cached-live') ? 'cached' : 'local'}/></div>
               <div className="state-separation">
                 <div><small>Official evidence state</small><strong>{titleCase(vulnerability.officialState)}</strong><p>Derived from validated evidence and remediation lifecycle.</p></div>
                 <div><small>Fictional presentation only</small><strong>{vulnerability.fictionalPresentation}</strong><p>A visual theme. It is not security evidence.</p></div>

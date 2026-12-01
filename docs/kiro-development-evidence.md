@@ -1,6 +1,6 @@
 # Kiro development evidence
 
-This is the long form of the Devpost answer to "How did you use Kiro?" for Zero-Day Cemetery. Each claim points to a file in this repository or to the [testing report](testing-report.md). The final gate on 2026-12-01 (12:48 JST) covers the 2026-12-01 code changes and the property-based tests described here. It does not cover a run of the custom review agent, and hook runs are not logged.
+This is the long form of the Devpost answer to "How did you use Kiro?" for Zero-Day Cemetery. Each claim points to a file in this repository or to the [testing report](testing-report.md). The final gate on 2026-12-01 (15:21 JST) covers the 2026-12-01 code changes and the property-based tests described here. It does not cover a run of the custom review agent, and hook runs are not logged.
 
 ## At a glance
 
@@ -81,7 +81,7 @@ The secret guard script (`scripts/secret-guard.mjs`) has no dependencies. As wri
 
 ## Custom agent: evidence-integrity-reviewer
 
-Status: added on 2026-12-01 with Kiro's built-in custom-agent-creator. No review output is saved in the repository.
+Status: added on 2026-12-01 with Kiro's built-in custom-agent-creator, and run once on the published docs and UI copy the same day. Its first verdict was BLOCK (2 blockers, 2 majors, 8 minors). The findings and what was fixed are recorded in the [testing report](testing-report.md#evidence-integrity-review).
 
 - **Definition:** [`.kiro/agents/evidence-integrity-reviewer.md`](../.kiro/agents/evidence-integrity-reviewer.md).
 - **Read-only:** `tools: ["read"]`, `includeMcpJson: false`, `includePowers: false`. It can list, search, and read files. It cannot edit files, run commands or tests, use git, or fetch URLs, and it must never say that it ran or verified anything.
@@ -114,7 +114,7 @@ Sub-agent reports are not committed. The repository shows their effects (fixes, 
 
 ## Tests as evidence
 
-At the final gate on 2026-12-01 (12:48 JST), on macOS with Node.js v24.21.0 and npm 11.19.0, `npm run build` exited 0, `npm test` passed 236 tests in 24 files with 0 failures (shared 142 in 10 files, server 39 in 6, web 55 in 8), `npm audit` found 0 vulnerabilities, and the secret guard (`node scripts/secret-guard.mjs --all`) reported no findings. Environment, commands, and the list of checks that were not run are in the [testing report](testing-report.md).
+At the final gate on 2026-12-01 (15:21 JST), on macOS with Node.js v24.21.0 and npm 11.19.0, `npm run build` exited 0, `npm test` passed 239 tests in 25 files with 0 failures (shared 142 in 10 files, server 39 in 6, web 58 in 9), `npm audit` found 0 vulnerabilities, and the secret guard (`node scripts/secret-guard.mjs --all`) reported no findings. Environment, commands, and the list of checks that were not run are in the [testing report](testing-report.md).
 
 ### Deterministic by design
 
@@ -131,7 +131,7 @@ At the final gate on 2026-12-01 (12:48 JST), on macOS with Node.js v24.21.0 and 
 
 ### Regression tests for the 2026-12-01 fixes
 
-Each test failed when its defect was temporarily reintroduced and passed with the fix. The testing report records this.
+Each connected-mode test failed when its defect was temporarily reintroduced and passed with the fix. The other regression tests were written alongside their fixes. The testing report records which is which.
 
 | Test | Defect it guards against |
 |---|---|
@@ -174,7 +174,7 @@ Limit: the server mostly runs its own compatible priority code (gap G3), so P3 a
 
 ## Work verified on 2026-12-01
 
-These changes were made on 2026-12-01. The final gate (12:48 JST) ran their tests, and all passed. The last two rows have no tests: the custom agent has no saved review run, and hook runs are not logged.
+These changes were made on 2026-12-01. The final gate (15:21 JST) ran their tests, and all passed. The last two rows have no tests: the custom agent has no saved review run, and hook runs are not logged.
 
 | Change | Main files | Tests in the repository |
 |---|---|---|
@@ -185,7 +185,7 @@ These changes were made on 2026-12-01. The final gate (12:48 JST) ran their test
 | Cemetery additions: tombstones with aria-hidden ornaments, a legend, a sort control, quick filters, a first-visit card | `packages/web/src/pages/cemetery-page.tsx`, `packages/web/src/components/haunted-art.tsx` | `packages/web/src/cemetery-ui.test.tsx` |
 | Readability and theme: larger small text, higher contrast, readable audit details | `packages/web/src/lib/audit-format.ts`, `packages/web/src/styles/` | `packages/web/src/lib/audit-format.test.ts` |
 | Property-based tests | `packages/shared/test/properties.test.ts` | The file itself |
-| Custom agent | `.kiro/agents/evidence-integrity-reviewer.md` | None. No review output is saved yet |
+| Custom agent | `.kiro/agents/evidence-integrity-reviewer.md` | One recorded review run; see the testing report |
 | Secret guard hook | `.kiro/hooks/secret-guard-before-publish.json`, `scripts/secret-guard.mjs` | None. No hook run is logged; the `--all` scan result is under [Agent hooks](#agent-hooks) |
 
 The shared generator, which only tests use, still emits IDs with years 2020 to 2026. The seed and browser data are the records users see.
@@ -201,7 +201,7 @@ The shared generator, which only tests use, still emits IDs with years 2020 to 2
 | `.kiro/hooks/evidence-integrity.json` | A SessionStart prompt carries the evidence rule | That it fired in every session. Firing was observed at the start of the 2026-12-01 session |
 | `.kiro/hooks/test-after-spec-task.json` | `npm test` is configured to run after each spec task | That it ran or passed. Hook runs are not logged |
 | `.kiro/hooks/secret-guard-before-publish.json`, `scripts/secret-guard.mjs` | A publish-time scan with fixed rules that blocks with exit code 2. The `--all` scan at the final gate reported no findings | That it catches every secret format, or that the hook has fired. Hook runs are not logged |
-| `.kiro/agents/evidence-integrity-reviewer.md` | A read-only reviewer with checks C1 to C6 and a fixed verdict format | That a review ran or passed. No review output is saved |
+| `.kiro/agents/evidence-integrity-reviewer.md` | A read-only reviewer with checks C1 to C6 and a fixed verdict format. One run on 2026-12-01 found 12 issues, recorded in the testing report | That later edits pass. The verdict covers only the files that run reviewed |
 | `packages/shared/test/properties.test.ts` | 15 properties in six groups tied to named acceptance criteria, with a fixed seed, passing in the final gate | The server's own priority path (G3) |
 | Regression tests in `api.test.ts`, `simulation.test.ts`, and `connected-mode.test.tsx` | Each 2026-12-01 defect is fixed and guarded | That no other connected-mode defects exist |
 | [Testing report](testing-report.md) | Commands run, results, environment, and what was not run | Anything it does not list |
@@ -220,7 +220,7 @@ The shared generator, which only tests use, still emits IDs with years 2020 to 2
 | Failed verification reopens a record; verified closure remediates it and needs new evidence | Implemented, tested, and run through the API | Shared state-machine tests; `api.test.ts` (new evidence after a failed verification); API lifecycle run in the testing report |
 | Core workflows need no keys, accounts, paid services, or feeds | Verified locally | Defaults `ENABLE_LIVE_FEEDS=false` and `AI_PROVIDER=none`; offline workflow in `api.test.ts`; headless Chromium smoke |
 | Local AI answers are grounded and refuse attack automation | Implemented and tested | `ai-fallback.test.ts`, `security.test.ts` |
-| Build, tests, audit, and the secret guard scan pass | Verified at the final gate, 2026-12-01 (12:48 JST) | [Tests as evidence](#tests-as-evidence); [Testing report](testing-report.md) |
+| Build, tests, audit, and the secret guard scan pass | Verified at the final gate, 2026-12-01 (15:21 JST) | [Tests as evidence](#tests-as-evidence); [Testing report](testing-report.md) |
 | The app uses live threat intelligence | Not exercised | Parsers are tested with fixtures only |
 | External AI answers | Not exercised | Never called; the UI never sends `allowExternal` |
 | The UI is accessible | Partly tested | Landmark, skip-link, and dialog-focus tests; no axe run or manual review |
