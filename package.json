@@ -1,0 +1,34 @@
+{
+  "name": "zero-day-cemetery",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-powered vulnerability intelligence and defensive risk management platform disguised as a haunted cemetery.",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build:shared": "npm run build --workspace @zdc/shared",
+    "predev": "npm run build:shared",
+    "dev": "npm run dev --workspace @zdc/server & npm run dev --workspace @zdc/web",
+    "predev:server": "npm run build:shared",
+    "dev:server": "npm run dev --workspace @zdc/server",
+    "dev:web": "npm run dev --workspace @zdc/web",
+    "build": "npm run build --workspace @zdc/shared && npm run build --workspace @zdc/server && npm run build --workspace @zdc/web",
+    "preseed": "npm run build:shared",
+    "seed": "npm run seed --workspace @zdc/server",
+    "test": "npm run test --workspace @zdc/shared && npm run test --workspace @zdc/server && npm run test --workspace @zdc/web",
+    "test:server": "npm run test --workspace @zdc/server",
+    "test:web": "npm run test --workspace @zdc/web",
+    "lint": "echo \"lint placeholder\""
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "license": "MIT",
+  "allowScripts": {
+    "better-sqlite3@13.0.3": true,
+    "esbuild@0.28.2": true,
+    "fsevents": false
+  }
+}

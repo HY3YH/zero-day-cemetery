@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Evidence Integrity Guard",
+      "trigger": "SessionStart",
+      "description": "Keeps exploitation claims evidence-based and synthetic data visibly labeled in every session.",
+      "action": {
+        "type": "agent",
+        "prompt": "For Zero-Day Cemetery work, never infer known exploitation from CVSS or EPSS alone. Keep official threat-intelligence state separate from fictional simulation state, and visibly label every synthetic record."
+      }
+    }
+  ]
+}

@@ -1,0 +1,652 @@
+/* Cemetery scene: tombstones, ornaments, legend, quick filters, ghost. Loaded after theme.css.
+   Every ornament is aria-hidden presentation; the text on each grave is the record.
+   Colors were checked for WCAG AA (4.5:1 text, 3:1 large text and UI boundaries). */
+
+/* Namespaced tokens (--cem-*) so the shared theme stays in charge of everything else. */
+:root {
+  --cem-sans: var(--font-sans, Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  --cem-serif: var(--font-display, Georgia, "Times New Roman", serif);
+  --cem-mono: var(--font-mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace);
+  --cem-ink: #f4efe3;
+  --cem-ink-2: #dfe1e8;
+  --cem-muted: #c6cad5;
+  --cem-focus: var(--focus-ring, #c5fa7e);
+  --cem-line: rgba(190, 176, 238, 0.2);
+  --cem-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .12 -.03'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --cem-fence: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 60'%3E%3Cg fill='%230a0813'%3E%3Crect y='16' width='40' height='2.6'/%3E%3Crect y='50' width='40' height='3.2'/%3E%3Crect x='8.8' y='8' width='2.4' height='52'/%3E%3Cpath d='M10 0l3.2 7-3.2 3.5L6.8 7z'/%3E%3Crect x='28.8' y='8' width='2.4' height='52'/%3E%3Cpath d='M30 0l3.2 7-3.2 3.5L26.8 7z'/%3E%3C/g%3E%3Ccircle cx='20' cy='33' r='3.2' fill='none' stroke='%230a0813' stroke-width='1.7'/%3E%3C/svg%3E");
+  --cem-grass: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 12'%3E%3Cpath fill='%23172218' d='M0 12L2 6l1.5 6L5 3l1.5 9L9 7l1 5 2-7.5 1.5 7.5L16 8l1 4 2-9.5 1.5 9.5L23 6.5l1 5.5 2.5-8L28 12l2-4.5 1 4.5 2.5-8.5L35 12l2-6 1.5 6L41 5l1.5 7L45 7l1 5 2-3v3z'/%3E%3C/svg%3E");
+}
+
+/* Shared palettes: priority bands and official-state accents (text always accompanies color). */
+:is(.tomb, .cem-legend li)[data-band="urgent"] { --band-bg: #ff8a2b; --band-ink: #241000; --band-ring: rgba(255, 138, 43, 0.5); }
+:is(.tomb, .cem-legend li)[data-band="high"] { --band-bg: #f5bd4f; --band-ink: #241a00; --band-ring: rgba(245, 189, 79, 0.42); }
+:is(.tomb, .cem-legend li)[data-band="planned"] { --band-bg: #b9a3ff; --band-ink: #170c35; --band-ring: rgba(185, 163, 255, 0.42); }
+:is(.tomb, .cem-legend li)[data-band="monitor"] { --band-bg: #8fdfa8; --band-ink: #0c2415; --band-ring: rgba(143, 223, 168, 0.4); }
+:is(.tomb, .cem-legend li)[data-state="KNOWN_EXPLOITED"] { --state-accent: #ff7a52; --state-ink: #ffa284; }
+:is(.tomb, .cem-legend li)[data-state="CRITICAL"] { --state-accent: #9dff6a; --state-ink: #b5ff8c; }
+:is(.tomb, .cem-legend li)[data-state="WATCHLIST"] { --state-accent: #ffd27d; --state-ink: #ffd98f; }
+:is(.tomb, .cem-legend li)[data-state="REMEDIATION_IN_PROGRESS"] { --state-accent: #7fe0cf; --state-ink: #8fe9d9; }
+:is(.tomb, .cem-legend li)[data-state="REMEDIATED"] { --state-accent: #bfe8a6; --state-ink: #c8eeb3; }
+:is(.tomb, .cem-legend li)[data-state="REOPENED"] { --state-accent: #c6a6ff; --state-ink: #d2b8ff; }
+:is(.tomb, .cem-legend li)[data-state="DORMANT"] { --state-accent: #a3abbc; --state-ink: #c2c8d6; }
+
+/* ---------- First-visit card ---------- */
+.cem-welcome {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.1rem 2rem;
+  padding: 1.3rem 1.5rem 1.4rem;
+  border: 1px solid rgba(197, 250, 126, 0.42);
+  border-radius: 1.1rem;
+  background:
+    radial-gradient(60% 140% at 100% 0%, rgba(197, 250, 126, 0.1), transparent 62%),
+    linear-gradient(135deg, #1e1837, #151128);
+  box-shadow: 0 1rem 2.2rem rgba(0, 0, 0, 0.3);
+}
+.cem-kicker { margin: 0; color: #c5fa7e; font: 700 0.8125rem/1.3 var(--cem-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.cem-welcome h2 { margin: 0.3rem 0 0.9rem; color: var(--cem-ink); font: 600 1.45rem/1.15 var(--cem-serif); letter-spacing: -0.005em; }
+.cem-welcome-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 1.3rem; margin: 0; padding: 0; list-style: none; counter-reset: cem-step; }
+.cem-welcome-steps li { display: flex; align-items: flex-start; gap: 0.75rem; counter-increment: cem-step; color: #e9e5f5; font: 500 0.92rem/1.5 var(--cem-sans); }
+.cem-welcome-steps li::before {
+  content: counter(cem-step);
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 1.95rem;
+  height: 2.3rem;
+  margin-top: -0.1rem;
+  border-radius: 50% 50% 0.3rem 0.3rem / 42% 42% 0.3rem 0.3rem;
+  background: #c5fa7e;
+  color: #12180b;
+  font: 800 0.98rem/1 var(--cem-serif);
+}
+.cem-welcome-dismiss {
+  min-width: 6.5rem;
+  min-height: 2.9rem;
+  padding: 0.7rem 1.35rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: #c5fa7e;
+  color: #12180b;
+  font: 800 0.92rem/1 var(--cem-sans);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.cem-welcome-dismiss:hover { background: #d8ffa3; }
+.cem-welcome-dismiss:focus-visible { outline: 3px solid var(--cem-ink); outline-offset: 3px; }
+
+/* ---------- Legend ---------- */
+.cem-legend { border: 1px solid rgba(190, 176, 238, 0.28); border-radius: 1rem; background: linear-gradient(180deg, #1b1631, #151127); }
+.cem-legend > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 3.25rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: 1rem;
+  color: #f1edfa;
+  font: 700 0.98rem/1.2 var(--cem-sans);
+  list-style: none;
+  cursor: pointer;
+}
+.cem-legend > summary::-webkit-details-marker { display: none; }
+.cem-legend > summary:hover { background: rgba(255, 255, 255, 0.035); }
+.cem-legend > summary:focus-visible { outline: 3px solid var(--cem-focus); outline-offset: 3px; }
+.cem-legend-glyph { width: 1.4rem; height: 1.4rem; flex: 0 0 auto; color: #c5fa7e; }
+.cem-legend-chevron { width: 1.15rem; height: 1.15rem; margin-left: auto; color: #d8cff5; transition: transform 0.2s ease; }
+.cem-legend[open] .cem-legend-chevron { transform: rotate(90deg); }
+.cem-legend[open] > summary { border-radius: 1rem 1rem 0 0; }
+.cem-legend-body { padding: 0.2rem 1.15rem 1.15rem; border-top: 1px solid var(--cem-line); }
+.cem-legend-rows { display: grid; margin: 0.5rem 0 0; padding: 0; list-style: none; }
+.cem-legend-rows li {
+  display: grid;
+  grid-template-columns: minmax(10.5rem, 12.5rem) minmax(13rem, 16.5rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem 1.2rem;
+  padding: 0.55rem 0.2rem;
+  border-bottom: 1px solid rgba(190, 176, 238, 0.12);
+}
+.cem-legend-state { justify-self: start; padding: 0.32rem 0.7rem; border: 1.5px solid var(--state-accent); border-radius: 0.5rem; background: rgba(0, 0, 0, 0.22); color: var(--state-ink); font: 800 0.84rem/1.2 var(--cem-sans); }
+.cem-legend-ornament { display: flex; align-items: center; gap: 0.7rem; color: #cdc7e0; font: 600 0.86rem/1.3 var(--cem-sans); }
+.cem-legend-meaning { color: #dcd8ea; font: 500 0.9rem/1.45 var(--cem-sans); }
+.cem-legend-priority { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem 1.2rem; margin-top: 1rem; color: #dcd8ea; font: 500 0.88rem/1.45 var(--cem-sans); }
+.cem-legend-priority p { flex: 1 1 24rem; margin: 0; }
+.cem-legend-priority ul { display: flex; flex-wrap: wrap; gap: 0.5rem 0.9rem; margin: 0; padding: 0; list-style: none; }
+.cem-legend-priority li { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 600; }
+.cem-band-chip { padding: 0.24rem 0.62rem; border-radius: 999px; background: var(--band-bg); color: var(--band-ink); font: 800 0.74rem/1.2 var(--cem-sans); letter-spacing: 0.06em; text-transform: uppercase; }
+.cem-legend-foot { margin: 1rem 0 0; padding: 0.65rem 0.85rem; border: 1px dashed rgba(198, 166, 255, 0.58); border-radius: 0.65rem; background: rgba(120, 86, 210, 0.16); color: #efe9ff; font: 600 0.9rem/1.45 var(--cem-sans); }
+
+.legend-icon { width: 3rem; height: 3rem; flex: 0 0 auto; overflow: visible; }
+.legend-stone { fill: #3d404d; stroke: #8b91a4; stroke-width: 1.4; }
+.legend-stone-dim { fill: #2b2d36; stroke: #6f7586; }
+.legend-ember-glow { fill: rgba(255, 96, 40, 0.5); }
+.legend-crack { fill: none; stroke: #0b0a10; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.legend-crack-core { fill: none; stroke: #ff9a5c; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+.legend-ember { fill: #ffb070; }
+.legend-toxic-glow { fill: rgba(132, 255, 99, 0.32); }
+.legend-toxic-rim { fill: none; stroke: #9dff6a; stroke-width: 2.2; stroke-linecap: round; }
+.legend-lantern-glow { fill: rgba(255, 205, 120, 0.38); }
+.legend-iron { fill: none; stroke: #a7a2b8; stroke-width: 1.4; stroke-linecap: round; }
+.legend-lantern { fill: #ffd27d; stroke: #5b5767; stroke-width: 1; }
+.legend-wood { fill: none; stroke: #c08f5c; stroke-width: 2.2; stroke-linecap: round; }
+.legend-steel { fill: #aab2bf; stroke: #4a505b; stroke-width: 0.8; }
+.legend-dirt, .legend-soil { fill: #5f4634; }
+.legend-soft-light { fill: rgba(255, 246, 214, 0.3); }
+.legend-moss { fill: #6f9f4f; }
+.legend-petal { fill: #f6f1e6; }
+.legend-petal-heart { fill: #e0b23a; }
+.legend-mist { fill: rgba(176, 130, 255, 0.45); }
+.legend-pebble { fill: #8e939d; }
+
+/* ---------- Ghost commentary ---------- */
+.ghost-commentary.cem-ghost {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  padding: 1rem 1.3rem;
+  border: 1px solid rgba(190, 170, 255, 0.34);
+  border-radius: 1.1rem;
+  background:
+    radial-gradient(55% 150% at 0% 50%, rgba(160, 130, 255, 0.18), transparent 66%),
+    linear-gradient(135deg, #1e1739, #16122a);
+}
+.ghost-commentary.cem-ghost > .cem-ghost-figure {
+  position: relative;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 4.3rem;
+  height: 4.7rem;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+}
+.ghost-commentary.cem-ghost > .cem-ghost-figure::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 2.6rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.55), transparent);
+  transform: translateX(-50%);
+}
+.cem-ghost-svg { width: 3.6rem; height: 4.05rem; overflow: visible; filter: drop-shadow(0 0 0.7rem rgba(190, 160, 255, 0.45)); animation: cem-ghost-float 4.8s ease-in-out infinite; }
+.cem-ghost-body { fill: #f3efff; }
+.cem-ghost-eye { fill: #241b3d; }
+.cem-ghost-glint { fill: #ffffff; }
+.cem-ghost-blush { fill: rgba(255, 150, 190, 0.55); }
+.cem-ghost-smile { fill: none; stroke: #241b3d; stroke-width: 1.8; stroke-linecap: round; }
+.ghost-commentary.cem-ghost p { flex: 1 1 auto; min-width: 0; margin: 0; color: #ece6ff; font: italic 500 1.02rem/1.5 var(--cem-serif); }
+.ghost-commentary.cem-ghost small { display: block; margin-bottom: 0.3rem; color: #cdbcff; font: normal 700 0.78rem/1.35 var(--cem-mono); letter-spacing: 0.06em; }
+.ghost-commentary.cem-ghost em { display: block; margin-top: 0.55rem; padding-top: 0.5rem; border-top: 1px solid rgba(190, 170, 255, 0.22); color: #d6d2e4; font: normal 600 0.9rem/1.45 var(--cem-sans); }
+/* Record data, labeled apart from the fictional quote above it. */
+.cem-ghost-summary-label { display: block; margin-bottom: 0.15rem; color: #c8ccd8; font: normal 700 0.72rem/1.3 var(--cem-mono); letter-spacing: 0.06em; text-transform: uppercase; }
+.ghost-commentary.cem-ghost-muted { border-color: rgba(200, 204, 220, 0.26); background: linear-gradient(135deg, #1a1927, #13121d); }
+.ghost-commentary.cem-ghost-muted > .cem-ghost-figure { width: 2.7rem; height: 2.7rem; border-radius: 0.75rem; background: rgba(255, 255, 255, 0.06); color: #d6d9e4; }
+.ghost-commentary.cem-ghost-muted > .cem-ghost-figure::after { display: none; }
+.ghost-commentary.cem-ghost-muted p { color: #e4e6ee; font: normal 600 0.94rem/1.5 var(--cem-sans); }
+.ghost-commentary.cem-ghost-muted small { color: #c8ccd8; }
+
+/* ---------- Filters and quick filters ---------- */
+.panel.cem-filters { padding: 1.2rem 1.35rem 1.35rem; }
+.panel.cem-filters .filter-heading { align-items: center; }
+.text-button.cem-clear { min-height: 2.75rem; padding: 0.5rem 0.95rem; border-radius: 0.6rem; font-size: 0.86rem; }
+.cem-quick-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin-top: 1rem; padding: 0.95rem 0 1rem; border-top: 1px solid var(--cem-line); border-bottom: 1px solid var(--cem-line); }
+.cem-quick-label { color: #e6e1f4; font: 700 0.8125rem/1.3 var(--cem-mono); letter-spacing: 0.07em; text-transform: uppercase; }
+.cem-quick { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+.cem-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.05rem 0.5rem 0.85rem;
+  border: 1.5px solid #8f8aae;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #ece9f6;
+  font: 700 0.88rem/1.2 var(--cem-sans);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.cem-chip:hover { border-color: #c9c4e8; background: rgba(255, 255, 255, 0.08); }
+.cem-chip[aria-pressed="true"] { border-color: #c5fa7e; background: #c5fa7e; color: #12180b; }
+.cem-chip:focus-visible { outline: 3px solid var(--cem-focus); outline-offset: 3px; }
+.cem-chip[aria-pressed="true"]:focus-visible { outline-color: var(--cem-ink); }
+.cem-chip-icon { width: 1rem; height: 1rem; flex: 0 0 auto; }
+.cem-quick-help { flex-basis: 100%; margin: 0; color: #d2cde2; font: 500 0.84rem/1.4 var(--cem-sans); }
+.cem-filter-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0.9rem; margin-top: 1rem; }
+.cem-filter-grid > .field { grid-column: span 3; }
+.cem-filter-grid > .cem-field-search { grid-column: span 6; }
+.cem-filter-grid .field > span:first-child { color: #e3dff0; font-size: 0.8rem; font-weight: 700; }
+.cem-filter-grid input, .cem-filter-grid select { font-size: 0.86rem; }
+
+/* ---------- Scene ---------- */
+.cem-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 0 1.5rem 3.6rem;
+  border: 1px solid rgba(190, 176, 238, 0.26);
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(55% 20rem at 78% 0%, rgba(124, 98, 214, 0.22), transparent 70%),
+    linear-gradient(180deg, #1e1737 0, #191331 9rem, #130f24 19rem, #100d1d 30rem, #0d0b18 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1.5rem 3rem rgba(0, 0, 0, 0.32);
+}
+.cem-sky { position: absolute; inset: 0 0 auto; z-index: 0; height: 17rem; pointer-events: none; }
+.cem-stars {
+  position: absolute;
+  inset: 0;
+  opacity: 0.85;
+  background-image:
+    radial-gradient(circle at 3% 4%, rgba(255, 255, 255, 0.8) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 17% 3%, rgba(255, 255, 255, 0.55) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 31% 5%, rgba(255, 255, 255, 0.7) 0 1.1px, transparent 1.7px),
+    radial-gradient(circle at 46% 4%, rgba(255, 255, 255, 0.5) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 54% 14%, rgba(255, 255, 255, 0.8) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 59% 38%, rgba(255, 255, 255, 0.45) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 66% 9%, rgba(255, 255, 255, 0.65) 0 1.1px, transparent 1.7px),
+    radial-gradient(circle at 73% 30%, rgba(255, 255, 255, 0.5) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 79% 6%, rgba(255, 255, 255, 0.85) 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 98% 44%, rgba(255, 255, 255, 0.5) 0 1px, transparent 1.6px);
+}
+.cem-moon {
+  position: absolute;
+  top: 0.8rem;
+  right: 3.6rem;
+  width: 6.4rem;
+  height: 6.4rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 238, 196, 0.3) 0, rgba(255, 238, 196, 0.1) 42%, transparent 70%);
+}
+.cem-moon-svg { width: 100%; height: 100%; }
+.cem-moon-body { fill: #f7eccb; }
+.cem-moon-crater { fill: #d6c69c; opacity: 0.6; }
+
+.cem-toolbar {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1rem 2rem;
+  padding: 1.9rem 0 1.1rem;
+}
+.cem-toolbar-heading { min-width: 0; }
+.cem-toolbar .cem-sort-status { margin: 0; color: #d3c9f4; font: 700 0.8125rem/1.4 var(--cem-mono); letter-spacing: 0.07em; text-transform: uppercase; }
+.cem-toolbar h2 { margin: 0.35rem 0 0; color: var(--cem-ink); font: 600 clamp(1.65rem, 2.6vw, 2.25rem)/1.05 var(--cem-serif); letter-spacing: -0.01em; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55); }
+.cem-toolbar #result-count { margin-top: 0.55rem; color: #ddd7ee; font: 600 0.92rem/1.3 var(--cem-sans); }
+.cem-toolbar #result-count strong { color: #c5fa7e; font: 700 1.2rem/1 var(--cem-serif); }
+.cem-sort { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 0.4rem; min-width: 15rem; margin-right: 11.5rem; }
+.cem-sort label { color: #ece7f8; font: 800 0.8rem/1.2 var(--cem-sans); letter-spacing: 0.03em; }
+.cem-sort select { min-height: 2.9rem; border-color: #8f8aae; background-color: rgba(13, 10, 24, 0.94); color: #f3f0fb; font-size: 0.9rem; font-weight: 650; }
+.cem-sort select:focus-visible { outline: 3px solid var(--cem-focus); outline-offset: 2px; }
+.cem-sort-note {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  max-width: 48rem;
+  margin: 0;
+  padding: 0.62rem 0.85rem;
+  border: 1px solid rgba(197, 250, 126, 0.4);
+  border-radius: 0.75rem;
+  background: rgba(12, 10, 22, 0.72);
+  color: #e6e0f5;
+  font: 600 0.86rem/1.45 var(--cem-sans);
+}
+.cem-sort-note-icon { width: 1.05rem; height: 1.05rem; flex: 0 0 auto; margin-top: 0.1rem; color: #c5fa7e; }
+
+.cem-horizon { position: relative; z-index: 1; height: 5.6rem; margin: 0.3rem -1.5rem -2.3rem; pointer-events: none; }
+.cem-horizon::before { content: ""; position: absolute; inset: auto 0 0; height: 9rem; background: radial-gradient(70% 100% at 50% 100%, rgba(150, 116, 236, 0.32), transparent 72%); }
+.cem-fence { position: absolute; left: 0; right: 0; bottom: 1.5rem; height: 3.4rem; background: var(--cem-fence) repeat-x left bottom / 2.4rem 3.4rem; }
+.cem-tree { position: absolute; bottom: 1.3rem; color: #08060f; }
+.cem-tree-left { left: -1.9rem; width: 6.6rem; height: 8.6rem; }
+.cem-tree-right { right: -2.4rem; width: 12rem; height: 17.5rem; transform: scaleX(-1); }
+.cem-fog {
+  position: absolute;
+  left: -25%;
+  width: 150%;
+  pointer-events: none;
+  background:
+    radial-gradient(36% 50% at 26% 55%, rgba(206, 210, 238, 0.13), transparent 72%),
+    radial-gradient(32% 46% at 68% 50%, rgba(206, 210, 238, 0.1), transparent 72%),
+    radial-gradient(26% 40% at 48% 62%, rgba(206, 210, 238, 0.08), transparent 72%);
+  animation: cem-fog-drift 28s ease-in-out infinite alternate;
+}
+.cem-fog-back { bottom: -2.6rem; height: 6.2rem; }
+.cem-ground { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 8rem; pointer-events: none; background: linear-gradient(180deg, transparent, rgba(7, 5, 13, 0.75)); }
+.cem-ground::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5rem; background: var(--cem-grass) repeat-x left bottom / 3.6rem 1.5rem; }
+.cem-fog-front { bottom: 0.6rem; height: 6.5rem; animation-duration: 34s; animation-direction: alternate-reverse; }
+.cem-empty { position: relative; z-index: 2; max-width: 34rem; margin: 2.8rem auto 0; padding: 0.5rem 1rem; border: 1px solid rgba(190, 176, 238, 0.26); border-radius: 1rem; background: rgba(13, 10, 24, 0.88); }
+.cem-empty .empty-state { min-height: 13rem; }
+.cem-empty .empty-state p { color: #d8d3e6; font-size: 0.88rem; }
+
+/* ---------- Grid of graves ---------- */
+.cem-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(16rem, calc((100% - 4.5rem) / 4))), 1fr));
+  column-gap: 1.5rem;
+  row-gap: 3.1rem;
+  padding: 0 0.45rem;
+}
+
+.tomb {
+  --tomb-rim: #7c8296;
+  --tomb-stone-1: #3d404d;
+  --tomb-stone-2: #30323d;
+  --tomb-stone-3: #25272f;
+  --tomb-tint: none;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  min-height: 29rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50% 50% 0.8rem 0.8rem / 4.6rem 4.6rem 0.8rem 0.8rem;
+  background: none;
+  color: var(--cem-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.tomb:hover { transform: translateY(-3px); }
+.tomb:active { transform: translateY(-1px); }
+.tomb:focus-visible { outline: 3px solid var(--cem-focus); outline-offset: 5px; }
+.tomb:hover .tomb-stone { border-color: #aeb4c6; }
+.tomb:focus-visible .tomb-stone, .tomb[aria-expanded="true"] .tomb-stone { border-color: var(--cem-focus); }
+
+.tomb-glow { position: absolute; z-index: 0; inset: -1.6rem -1.2rem -2rem; pointer-events: none; }
+.tomb-stone {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border: 1.5px solid var(--tomb-rim);
+  border-radius: inherit;
+  background:
+    var(--tomb-tint),
+    radial-gradient(42% 24% at 80% 64%, rgba(0, 0, 0, 0.16), transparent 72%),
+    radial-gradient(36% 20% at 16% 84%, rgba(0, 0, 0, 0.14), transparent 72%),
+    var(--cem-grain),
+    radial-gradient(130% 50% at 24% 0%, rgba(255, 255, 255, 0.05), transparent 64%),
+    linear-gradient(178deg, var(--tomb-stone-1) 0%, var(--tomb-stone-2) 48%, var(--tomb-stone-3) 100%);
+  background-size: auto, auto, auto, 160px 160px, auto, auto;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.07), inset 0 -2.2rem 2.4rem -1.6rem rgba(0, 0, 0, 0.6), 0 1.1rem 1.6rem -1rem rgba(0, 0, 0, 0.85);
+  transition: border-color 0.2s ease;
+}
+.tomb-base {
+  position: absolute;
+  z-index: 1;
+  left: -0.55rem;
+  right: -0.55rem;
+  bottom: -1.05rem;
+  height: 1.25rem;
+  border: 1.5px solid var(--tomb-rim);
+  border-radius: 0.3rem 0.3rem 0.2rem 0.2rem;
+  background: linear-gradient(180deg, #474a58, #2a2c36 70%, #202129);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.tomb-base::before { content: ""; position: absolute; z-index: 2; left: -0.5rem; right: -0.5rem; bottom: -0.45rem; height: 0.85rem; background: var(--cem-grass) repeat-x left bottom / 3rem 0.85rem; }
+.tomb-base::after { content: ""; position: absolute; z-index: -1; left: -10%; right: -10%; bottom: -1.15rem; height: 1.5rem; background: radial-gradient(50% 55% at 50% 35%, rgba(0, 0, 0, 0.75), transparent 75%); }
+.tomb-ornaments { position: absolute; inset: 0; pointer-events: none; }
+
+.tomb-content { position: relative; z-index: 3; display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; padding: 2.4rem 1.35rem 2rem; }
+.tomb-priority {
+  display: inline-flex;
+  align-self: center;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: 100%;
+  min-height: 1.9rem;
+  padding: 0.28rem 0.8rem;
+  border-radius: 999px;
+  background: var(--band-bg);
+  color: var(--band-ink);
+  box-shadow: 0 0 0 2px #14121c, 0 0 0 3.5px var(--band-ring);
+  font: 800 0.78rem/1.1 var(--cem-sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.tomb-priority-band { padding-left: 0.45rem; border-left: 1.5px solid currentColor; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.tomb-cve {
+  margin-top: 0.8rem;
+  color: var(--cem-ink);
+  font: 700 1.38rem/1.12 var(--cem-serif);
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.13), 0 -1px 0 rgba(0, 0, 0, 0.75), 0 0 0.8rem rgba(0, 0, 0, 0.35);
+  overflow-wrap: anywhere;
+}
+.tomb-product { margin-top: 0.32rem; color: var(--cem-ink-2); font: 600 0.84rem/1.35 var(--cem-sans); text-align: center; }
+.tomb-divider { position: relative; height: 0.75rem; margin: 0.5rem 0 0.1rem; }
+.tomb-divider::before { content: ""; position: absolute; top: 50%; left: 10%; right: 10%; height: 1px; background: linear-gradient(90deg, transparent, rgba(220, 224, 236, 0.38), transparent); }
+.tomb-divider::after { content: ""; position: absolute; top: 50%; left: 50%; width: 0.42rem; height: 0.42rem; border: 1px solid rgba(220, 224, 236, 0.6); background: var(--tomb-stone-2); transform: translate(-50%, -50%) rotate(45deg); }
+.tomb-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.42rem; margin-top: 0.55rem; }
+.tomb-metrics > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.14rem;
+  min-width: 0;
+  padding: 0.45rem 0.25rem;
+  border-radius: 0.55rem;
+  background: rgba(9, 8, 14, 0.42);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.06);
+  text-align: center;
+}
+.tomb-metrics small { color: var(--cem-muted); font: 800 0.68rem/1.2 var(--cem-sans); letter-spacing: 0.1em; text-transform: uppercase; }
+.tomb-metrics b { color: var(--cem-ink); font: 800 1.28rem/1.15 var(--cem-sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tomb-metrics em { max-width: 100%; color: var(--cem-muted); font: normal 700 0.7rem/1.2 var(--cem-sans); }
+.tomb-metrics em[data-severity] { letter-spacing: 0.06em; }
+.tomb-metrics em[data-severity="CRITICAL"] { color: #ffa595; }
+.tomb-metrics em[data-severity="HIGH"] { color: #ffc488; }
+.tomb-metrics em[data-severity="MEDIUM"] { color: #f0d78e; }
+.tomb-metrics em[data-severity="LOW"] { color: #b9f37a; }
+.tomb-official {
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+  margin-top: 0.65rem;
+  padding: 0.5rem 0.75rem 0.54rem;
+  border-left: 4px solid var(--state-accent, #a3abbc);
+  border-radius: 0.25rem 0.6rem 0.6rem 0.25rem;
+  background: rgba(9, 8, 14, 0.42);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+.tomb-official small, .tomb-facts small, .tomb-fiction small { color: var(--cem-muted); font: 800 0.66rem/1.25 var(--cem-sans); letter-spacing: 0.09em; text-transform: uppercase; }
+.tomb-official b { color: var(--cem-ink); font: 800 1.05rem/1.25 var(--cem-sans); }
+.tomb-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem 0.8rem; margin-top: 0.65rem; padding: 0 0.2rem; }
+.tomb-facts > span { display: flex; flex-direction: column; gap: 0.06rem; min-width: 0; }
+.tomb-facts b { color: var(--cem-ink-2); font: 700 0.9rem/1.3 var(--cem-sans); overflow-wrap: anywhere; }
+.tomb-fiction { display: flex; flex-direction: column; gap: 0.12rem; margin-top: 0.7rem; padding: 0.48rem 0.72rem 0.54rem; border: 1px dashed rgba(198, 166, 255, 0.62); border-radius: 0.6rem; background: rgba(120, 86, 210, 0.16); }
+.tomb-fiction small { color: #dccfff; }
+.tomb-fiction b { color: #efe9ff; font: italic 500 0.94rem/1.35 var(--cem-serif); }
+.tomb-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.35rem 0.75rem; margin-top: auto; padding-top: 0.8rem; font: 700 0.78rem/1.2 var(--cem-sans); }
+.tomb-source { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--cem-muted); }
+.tomb-source::before { content: ""; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: #f5bd4f; }
+.tomb-open { display: inline-flex; align-items: center; gap: 0.3rem; color: #c8f59a; }
+.tomb-open-icon { width: 0.95rem; height: 0.95rem; }
+
+/* ---------- Official-state ornaments (fictional presentation) ---------- */
+.tomb[data-state="KNOWN_EXPLOITED"] { --tomb-tint: radial-gradient(75% 24% at 50% 100%, rgba(255, 110, 60, 0.17), transparent 76%); }
+.tomb[data-state="KNOWN_EXPLOITED"] .tomb-glow { background: radial-gradient(46% 15% at 50% 95%, rgba(255, 96, 40, 0.5), transparent 76%), radial-gradient(22% 14% at 94% 14%, rgba(255, 120, 60, 0.25), transparent 72%); }
+.tomb[data-state="CRITICAL"] { --tomb-rim: #7fc46a; --tomb-tint: radial-gradient(80% 30% at 50% 0%, rgba(132, 255, 99, 0.09), transparent 74%); }
+.tomb[data-state="CRITICAL"] .tomb-glow { background: radial-gradient(54% 22% at 50% 8%, rgba(132, 255, 99, 0.36), transparent 74%), radial-gradient(60% 12% at 50% 98%, rgba(132, 255, 99, 0.14), transparent 76%); }
+.tomb[data-state="CRITICAL"] .tomb-stone { box-shadow: inset 0 3px 0 rgba(157, 255, 106, 0.4), inset 0 -2.2rem 2.4rem -1.6rem rgba(0, 0, 0, 0.6), 0 1.1rem 1.6rem -1rem rgba(0, 0, 0, 0.85); }
+.tomb[data-state="WATCHLIST"] { --tomb-tint: radial-gradient(30% 14% at 0% 16.5%, rgba(255, 205, 120, 0.17), transparent 76%); }
+.tomb[data-state="REMEDIATION_IN_PROGRESS"] .tomb-glow { background: radial-gradient(20% 10% at 98% 97%, rgba(150, 110, 70, 0.4), transparent 76%); }
+.tomb[data-state="REMEDIATED"] { --tomb-tint: radial-gradient(80% 30% at 50% 0%, rgba(255, 248, 225, 0.06), transparent 72%); }
+.tomb[data-state="REMEDIATED"] .tomb-glow { background: radial-gradient(52% 21% at 50% 5%, rgba(255, 246, 214, 0.3), transparent 74%), radial-gradient(60% 12% at 50% 98%, rgba(170, 235, 150, 0.22), transparent 76%); }
+.tomb[data-state="REOPENED"] { --tomb-tint: radial-gradient(85% 28% at 50% 100%, rgba(170, 120, 255, 0.17), transparent 76%); }
+.tomb[data-state="REOPENED"] .tomb-glow { background: radial-gradient(55% 18% at 50% 96%, rgba(160, 110, 255, 0.5), transparent 76%), radial-gradient(16% 28% at 2% 78%, rgba(160, 110, 255, 0.24), transparent 76%), radial-gradient(16% 28% at 98% 76%, rgba(160, 110, 255, 0.24), transparent 76%); }
+.tomb[data-state="DORMANT"] { --tomb-rim: #717789; --tomb-stone-1: #353845; --tomb-stone-2: #2a2c36; --tomb-stone-3: #21222a; }
+/* Dim the moss itself: opacity on the ornament container would create a stacking context below the stone. */
+.tomb[data-state="DORMANT"] .tomb-moss, .tomb[data-state="DORMANT"] .tomb-lichen { opacity: 0.8; }
+
+.tomb-crack { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.tomb-crack path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.tomb-crack-glow { stroke: rgba(255, 108, 52, 0.38); stroke-width: 6px; }
+.tomb-crack-line { stroke: #0b0a10; stroke-width: 3px; }
+.tomb-crack-branch { stroke-width: 2px; }
+.tomb-crack-core { stroke: #ff9a5c; stroke-width: 1.1px; }
+.tomb-embers { position: absolute; z-index: 2; left: 0; right: 0; bottom: -0.7rem; height: 4rem; }
+.tomb-embers i {
+  position: absolute;
+  bottom: 0;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe2b4 0 28%, rgba(255, 128, 50, 0.85) 30% 55%, transparent 60%);
+  opacity: 0;
+  animation: cem-ember-rise 4.6s ease-out infinite;
+}
+.tomb-embers i:nth-child(1) { left: -0.35rem; animation-delay: -0.4s; }
+.tomb-embers i:nth-child(2) { right: -0.3rem; animation-delay: -2.6s; animation-duration: 4.1s; }
+
+.tomb-toxic { position: absolute; z-index: 0; inset: -1.2rem -0.8rem auto; height: 9rem; border-radius: 50%; background: radial-gradient(50% 50% at 50% 50%, rgba(140, 255, 100, 0.2), transparent 72%); animation: cem-pulse 5.5s ease-in-out infinite; }
+
+.tomb-lantern-glow { position: absolute; z-index: 0; top: 2.75rem; left: -2.5rem; width: 5rem; height: 5rem; border-radius: 50%; background: radial-gradient(circle, rgba(255, 214, 130, 0.6), rgba(255, 190, 90, 0.18) 44%, transparent 70%); animation: cem-flicker 3.4s ease-in-out infinite; }
+.tomb-lantern { position: absolute; z-index: 2; top: 3.2rem; left: -0.9rem; width: 2.5rem; height: 4rem; overflow: visible; filter: drop-shadow(0 0 0.35rem rgba(255, 200, 110, 0.55)); }
+.tomb-iron { stroke: #1b1a22; }
+.tomb-iron-fill { fill: #2b2a34; }
+.tomb-lantern-glass { fill: rgba(255, 214, 130, 0.94); }
+.tomb-lantern-flame { fill: #fff7dc; }
+
+.tomb-shovel { position: absolute; z-index: 2; right: -1.3rem; bottom: -1rem; width: 2.25rem; height: 10rem; overflow: visible; transform: rotate(-4deg); transform-origin: 50% 100%; }
+.tomb-wood { stroke: #a8794a; }
+.tomb-wood-dark { stroke: #7a5532; }
+.tomb-wood-light { stroke: #d9a970; }
+.tomb-steel { fill: #a3abb8; stroke: #3d424c; stroke-width: 1.3; }
+.tomb-steel-dark { fill: #5d6370; }
+.tomb-steel-light { stroke: #e1e5ec; }
+.tomb-dirt { fill: #3e2d22; }
+.tomb-dirt-light { stroke: #6b5240; }
+
+.tomb-moss { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; width: 100%; height: 1.6rem; border-radius: 0 0 0.8rem 0.8rem; }
+.tomb-moss-heavy { height: 2rem; }
+.tomb-moss-dark { fill: rgba(62, 104, 52, 0.92); }
+.tomb-moss-light { fill: rgba(104, 150, 72, 0.88); }
+.tomb-lichen { position: absolute; z-index: 2; top: 3.4rem; left: 0.15rem; width: 2.6rem; height: 1.8rem; opacity: 0.85; }
+.tomb-flowers { position: absolute; z-index: 3; left: 50%; bottom: -1.15rem; width: 7.8rem; height: 2.25rem; transform: translateX(-50%); }
+.tomb-stem { stroke: #6f9f4f; }
+.tomb-petal { fill: #f6f1e6; }
+.tomb-petal-rose { fill: #f0a7bd; }
+.tomb-petal-heart { fill: #f5cf5e; }
+
+.tomb-soil { position: absolute; z-index: 2; left: -7%; bottom: -1.35rem; width: 114%; height: 2.1rem; }
+.tomb-soil-dark { fill: #34261d; }
+.tomb-soil-mid { fill: #4a3628; }
+.tomb-soil-clump { fill: #5a4231; }
+.tomb-soil-stone { fill: #767b86; }
+.tomb-soil-crack { stroke: #1a120d; }
+.tomb-mist {
+  position: absolute;
+  z-index: 0;
+  left: -14%;
+  right: -14%;
+  bottom: -1.4rem;
+  height: 6rem;
+  background:
+    radial-gradient(45% 55% at 28% 70%, rgba(176, 130, 255, 0.34), transparent 72%),
+    radial-gradient(40% 50% at 74% 74%, rgba(176, 130, 255, 0.3), transparent 72%);
+  animation: cem-mist 7s ease-in-out infinite;
+}
+
+/* ---------- Keyboard hint ---------- */
+.keyboard-hint.cem-keyboard-hint { margin: -0.3rem 0 0.4rem; color: #d2cde2; font-size: 0.8rem; line-height: 2; text-align: right; }
+.keyboard-hint.cem-keyboard-hint kbd { min-width: 1.6rem; height: 1.6rem; color: #ece7f8; font-size: 0.75rem; }
+
+/* ---------- Motion ---------- */
+@keyframes cem-ghost-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes cem-ember-rise {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) scale(1); }
+  18% { opacity: 0.95; }
+  100% { opacity: 0; transform: translate3d(0.35rem, -3.6rem, 0) scale(0.55); }
+}
+@keyframes cem-flicker { 0%, 100% { opacity: 0.86; } 40% { opacity: 1; } 55% { opacity: 0.74; } 70% { opacity: 0.95; } }
+@keyframes cem-pulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+@keyframes cem-mist { 0%, 100% { opacity: 0.75; transform: translate3d(-3%, 0, 0); } 50% { opacity: 1; transform: translate3d(3%, -6%, 0); } }
+@keyframes cem-fog-drift { from { transform: translate3d(-4%, 0, 0); } to { transform: translate3d(4%, 0, 0); } }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1280px) {
+  .cem-welcome-steps { grid-template-columns: 1fr; gap: 0.7rem; }
+  .cem-legend-rows li { grid-template-columns: minmax(10.5rem, 12.5rem) minmax(0, 1fr); }
+  .cem-legend-meaning { grid-column: 2; }
+}
+@media (max-width: 1100px) {
+  .cem-toolbar { grid-template-columns: 1fr; align-items: start; }
+  .cem-sort { min-width: 0; max-width: 22rem; margin-right: 0; }
+  .cem-toolbar-heading { padding-right: 9rem; }
+}
+@media (max-width: 900px) {
+  .cem-filter-grid > .field { grid-column: span 6; }
+  .cem-filter-grid > .cem-field-search { grid-column: 1 / -1; }
+  .cem-moon { top: 1rem; right: 1.6rem; width: 5.2rem; height: 5.2rem; }
+  .cem-toolbar-heading { padding-right: 6rem; }
+}
+@media (max-width: 640px) {
+  .cem-welcome { grid-template-columns: 1fr; padding: 1.1rem 1.1rem 1.2rem; }
+  .cem-welcome h2 { font-size: 1.3rem; }
+  .cem-welcome-dismiss { width: 100%; }
+  .cem-legend > summary { padding: 0.5rem 0.95rem; }
+  .cem-legend-body { padding: 0.2rem 0.95rem 1rem; }
+  .cem-legend-rows li { grid-template-columns: 1fr; gap: 0.45rem; padding: 0.75rem 0.1rem; }
+  .cem-legend-meaning { grid-column: auto; }
+  .ghost-commentary.cem-ghost { align-items: flex-start; gap: 0.8rem; padding: 0.95rem 1rem; }
+  .ghost-commentary.cem-ghost > .cem-ghost-figure { width: 3.2rem; height: 3.6rem; }
+  .cem-ghost-svg { width: 2.8rem; height: 3.15rem; }
+  .ghost-commentary.cem-ghost p { font-size: 0.96rem; }
+  .panel.cem-filters { padding: 1rem; }
+  .cem-quick { gap: 0.5rem; }
+  .cem-chip { padding: 0.5rem 0.9rem 0.5rem 0.75rem; font-size: 0.86rem; }
+  .cem-scene { padding: 0 1rem 2.8rem; border-radius: 1.15rem; }
+  .cem-horizon { margin-right: -1rem; margin-left: -1rem; }
+  .cem-moon { top: 0.9rem; right: 0.9rem; width: 4.4rem; height: 4.4rem; }
+  .cem-toolbar { padding-top: 1.4rem; }
+  .cem-toolbar-heading { padding-right: 4.6rem; }
+  .cem-stars {
+    background-image:
+      radial-gradient(circle at 6% 3%, rgba(255, 255, 255, 0.75) 0 1px, transparent 1.6px),
+      radial-gradient(circle at 34% 2.5%, rgba(255, 255, 255, 0.55) 0 1px, transparent 1.6px),
+      radial-gradient(circle at 62% 4%, rgba(255, 255, 255, 0.7) 0 1px, transparent 1.6px),
+      radial-gradient(circle at 82% 40%, rgba(255, 255, 255, 0.6) 0 1px, transparent 1.6px),
+      radial-gradient(circle at 96% 30%, rgba(255, 255, 255, 0.8) 0 1.1px, transparent 1.7px);
+  }
+  .cem-sort { max-width: none; }
+  .cem-tree-left { display: none; }
+  .cem-tree-right { right: -2rem; width: 8rem; height: 11rem; }
+  .cem-grid { row-gap: 2.9rem; padding: 0 0.35rem; }
+  .keyboard-hint.cem-keyboard-hint { text-align: center; }
+}
+@media (max-width: 380px) {
+  .cem-filter-grid > .field { grid-column: 1 / -1; }
+  .tomb-content { padding-right: 1.1rem; padding-left: 1.1rem; }
+  .tomb-priority { padding: 0.26rem 0.65rem; font-size: 0.72rem; }
+}
+
+/* No animation when the user or the OS asks for reduced motion. Static fog stays visible. */
+@media (prefers-reduced-motion: reduce) {
+  .cem-ghost-svg, .cem-fog, .tomb-embers i, .tomb-toxic, .tomb-lantern-glow, .tomb-mist { animation: none !important; }
+  .tomb, .tomb-stone, .cem-chip, .cem-welcome-dismiss, .cem-legend-chevron { transition: none !important; }
+  .tomb:hover, .tomb:active { transform: none; }
+  .tomb-embers { display: none; }
+}
+html[data-reduced-motion="true"] :is(.cem-ghost-svg, .cem-fog, .tomb-embers i, .tomb-toxic, .tomb-lantern-glow, .tomb-mist) { animation: none !important; }
+html[data-reduced-motion="true"] :is(.tomb, .tomb-stone, .cem-chip, .cem-welcome-dismiss, .cem-legend-chevron) { transition: none !important; }
+html[data-reduced-motion="true"] .tomb:hover, html[data-reduced-motion="true"] .tomb:active { transform: none; }
+html[data-reduced-motion="true"] .tomb-embers { display: none; }

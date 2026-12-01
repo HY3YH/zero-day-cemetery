@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Test After Spec Task",
+      "trigger": "PostTaskExec",
+      "description": "Runs the complete automated test suite after a structured spec task is completed.",
+      "action": {
+        "type": "command",
+        "command": "npm test",
+        "timeout": 180
+      }
+    }
+  ]
+}
