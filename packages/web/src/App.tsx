@@ -29,6 +29,16 @@ function pageFromHash(): PageId {
   return candidate in PAGE_COMPONENTS ? candidate : 'cemetery';
 }
 
+// A newly opened view starts at its top. The root uses smooth scrolling for in-page
+// moves, so the jump turns it off for this one write.
+function showTopOfPage() {
+  const root = document.documentElement;
+  const previousBehavior = root.style.scrollBehavior;
+  root.style.scrollBehavior = 'auto';
+  root.scrollTop = 0;
+  root.style.scrollBehavior = previousBehavior;
+}
+
 class AppErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
@@ -69,7 +79,8 @@ export function App() {
   return (
     <AppErrorBoundary>
       <AppShell page={page} navigate={navigate}>
-        <AnimatePresence mode="wait" initial={false}>
+        {/* Runs after the previous view has faded out, so that view never jumps while leaving. */}
+        <AnimatePresence mode="wait" initial={false} onExitComplete={showTopOfPage}>
           <motion.div
             key={page}
             className="page-stage"

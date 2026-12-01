@@ -1,10 +1,10 @@
 # Completion checklist
 
-`[x]` means direct evidence exists in the code, the tests, or the final test gate (2026-12-01, 22:08 JST). `[ ]` means a gap or pending work. Evidence details are in the [testing report](testing-report.md), [security limitations](security-limitations.md), and [Kiro development evidence](kiro-development-evidence.md).
+`[x]` means direct evidence exists in the code, the tests, or the final test gate (2026-12-02, 01:06 JST). `[ ]` means a gap or pending work. Evidence details are in the [testing report](testing-report.md), [security limitations](security-limitations.md), and [Kiro development evidence](kiro-development-evidence.md).
 
 ## Current verdict
 
-- **Offline local demo:** ready, with the gaps below disclosed. Build, tests, audit, and the secret guard scan passed at the final gate (2026-12-01, 22:08 JST).
+- **Offline local demo:** ready, with the gaps below disclosed. Build, tests, audit, and the secret guard scan passed at the final gate (2026-12-02, 01:06 JST).
 - **Hosted static demo:** published as a browser-only build with synthetic data only (see [Publishing](#publishing)).
 - **Hackathon submission:** not complete. The demo video, the Devpost form, and team details are pending.
 - **Not ready** for internet exposure or real vulnerability data without the steps in [Installation](installation.md).
@@ -126,9 +126,9 @@ The final gate covered each checked item below.
 
 ## Automated validation
 
-- [x] Final gate on 2026-12-01 (22:08 JST), macOS, Node.js v24.21.0, npm 11.19.0: `npm run build` exited 0, `npm test` passed 241 tests in 26 files with 0 failures (shared 142 in 10 files, server 39 in 6, web 60 in 10), `npm audit` found 0 vulnerabilities, and the secret guard (`node scripts/secret-guard.mjs --all`) reported no findings.
+- [x] Final gate on 2026-12-02 (01:06 JST), macOS, Node.js v24.21.0, npm 11.19.0: `npm run build` exited 0, `npm test` passed 242 tests in 26 files with 0 failures (shared 142 in 10 files, server 39 in 6, web 61 in 10), `npm audit` found 0 vulnerabilities, and the secret guard (`node scripts/secret-guard.mjs --all`) reported no findings.
 - [x] API and UI smoke run in headless Chromium against the real API on a fresh synthetic seed.
-- [x] A regression test for each 2026-12-01 fix. The tests for the earlier fixes each failed when their defect was reintroduced. The two fixes made right before the final gate have regression tests in `api.test.ts` and `simulation.test.ts`.
+- [x] A regression test for each 2026-12-01 fix. The tests for the earlier fixes each failed when their defect was reintroduced. The two fixes made right before the first 2026-12-01 gate have regression tests in `api.test.ts` and `simulation.test.ts`. The page-scroll fix made on 2026-12-02 has a regression test in `App.test.tsx` that failed before the fix.
 - [x] Exhaustive tables for remediation transitions, CVSS and EPSS boundaries, and KEV × evidence.
 - [x] The gate re-run with all 2026-12-01 changes, including the property-based tests.
 - [x] The testing report updated with the final gate.

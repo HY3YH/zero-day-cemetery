@@ -174,7 +174,7 @@ Best Startup, Best Student, Best Ghost of Kiroween Past, and Best Kiro Crew App 
 |---|---|
 | Local app (API and web) | Working. The demo path was verified in headless Chromium against the real API on a fresh seed, 2026-12-01 (JST). |
 | Hosted static demo | Browser-only build with 48 synthetic records. It contacts no server, feed, or AI provider. Remediation runs in a sandbox that resets on reload. |
-| Build, tests, audit | At the final gate on 2026-12-01 (22:08 JST), on macOS with Node.js v24.21.0 and npm 11.19.0: `npm run build` succeeded, `npm test` passed 241 tests in 26 files with 0 failures (shared 142 in 10 files, server 39 in 6, web 60 in 10), `npm audit` found 0 vulnerabilities, and the secret guard (`node scripts/secret-guard.mjs --all`) reported no findings. Details: [Testing report](testing-report.md). |
+| Build, tests, audit | At the final gate on 2026-12-02 (01:06 JST), on macOS with Node.js v24.21.0 and npm 11.19.0: `npm run build` succeeded, `npm test` passed 242 tests in 26 files with 0 failures (shared 142 in 10 files, server 39 in 6, web 61 in 10), `npm audit` found 0 vulnerabilities, and the secret guard (`node scripts/secret-guard.mjs --all`) reported no findings. Details: [Testing report](testing-report.md). |
 | Property-based tests | fast-check with fixed seed 2026 and 300 runs per property, part of the shared suite that `npm test` runs. |
 | Live threat feeds | Implemented and off by default. Never run against the real services; the parsers are tested with fixture payloads. |
 | External AI | OpenAI provider implemented, never called, and not reachable from the UI, which never sends the opt-in. Anthropic is not implemented. |

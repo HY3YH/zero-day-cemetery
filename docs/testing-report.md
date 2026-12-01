@@ -2,7 +2,7 @@
 
 ## Report status
 
-**Execution status: PASS (local, offline).** The production build, every automated suite, the dependency audit, and the secret guard passed at the final gate on 2026-12-01 (22:08 JST). After the gate, the demo path was run end to end in headless Chromium against the real API on a fresh seed, and the static browser-only build was checked at its public URL after deployment. Both runs took place at 23:56 JST. The project's custom evidence-integrity reviewer agent reviewed the judge-facing docs and UI copy earlier the same day, and the findings that mattered were fixed before the final gate. Live threat feeds and external AI were disabled on purpose. This report covers the offline, synthetic-data default only.
+**Execution status: PASS (local, offline).** The production build, every automated suite, the dependency audit, and the secret guard passed at the final gate on 2026-12-02 (01:06 JST). After the gate, the demo path was run end to end in headless Chromium against the real API on a fresh seed, and the static browser-only build was checked at its public URL after deployment. Both runs took place at 23:56 JST. The project's custom evidence-integrity reviewer agent reviewed the judge-facing docs and UI copy earlier the same day, and the findings that mattered were fixed before the final gate. Live threat feeds and external AI were disabled on purpose. This report covers the offline, synthetic-data default only.
 
 Only executed checks are reported as PASS. Checks that were not run are listed under [Not executed](#not-executed).
 
@@ -10,7 +10,7 @@ Only executed checks are reported as PASS. Checks that were not run are listed u
 
 | Field | Value |
 |---|---|
-| Final gate time | 2026-12-01T13:08:53Z UTC (2026-12-01 22:08 JST) |
+| Final gate time | 2026-12-01T16:06:48Z UTC (2026-12-02 01:06 JST) |
 | Operating system | macOS (darwin) |
 | Node.js | v24.21.0 |
 | npm | 11.19.0 |
@@ -23,8 +23,8 @@ Only executed checks are reported as PASS. Checks that were not run are listed u
 
 | Command | Status | Result |
 |---|---|---|
-| `npm run build` (shared, then server, then web) | PASS | Exit 0. Shared and server `tsc`; web `tsc --noEmit` and `vite build`. Bundle: JS 465.68 kB (141.42 kB gzip), CSS 121.27 kB (27.31 kB gzip) |
-| `npm test` (all workspaces) | PASS | **241 passed, 0 failed, in 26 files**: shared 142 (10 files), server 39 (6 files), web 60 (10 files) |
+| `npm run build` (shared, then server, then web) | PASS | Exit 0. Shared and server `tsc`; web `tsc --noEmit` and `vite build`. Bundle: JS 465.84 kB (141.48 kB gzip), CSS 121.27 kB (27.31 kB gzip) |
+| `npm test` (all workspaces) | PASS | **242 passed, 0 failed, in 26 files**: shared 142 (10 files), server 39 (6 files), web 61 (10 files) |
 | `npm audit` | PASS | `found 0 vulnerabilities` |
 | `node scripts/secret-guard.mjs --all` | PASS | 158 files scanned, no secrets or local paths found |
 
@@ -139,11 +139,11 @@ The reviewer was not re-run after the fixes, so no PASS verdict is claimed. The 
 | `security.test.ts` | KEV and confirmed-evidence import forgery rejected, unknown fields rejected, report minimization, bearer-token gate, no secret echo |
 | `simulation.test.ts` | One model profile per strategy, risk acceptance equals the baseline, determinism, reduction bounds, label on every strategy, control bonus never weakens a control |
 
-### `@zdc/web`: 60 tests, 10 files
+### `@zdc/web`: 61 tests, 10 files
 
 | File | Focus |
 |---|---|
-| `App.test.tsx` | Navigation to all eight workspaces; landmarks, skip link, semantic grave buttons; evidence dialog focus restoration |
+| `App.test.tsx` | Navigation to all eight workspaces; each newly opened view starts at its top; landmarks, skip link, semantic grave buttons; evidence dialog focus restoration |
 | `connected-mode.test.tsx` | API data replacing fallback data, synthetic labels, asset IDs, "Never retrieved", skip link behavior |
 | `cemetery-ui.test.tsx` | Sorting, quick filters, synthetic labels on every grave, the legend, the first-visit card, humor off |
 | `sandbox.test.tsx` | Browser sandbox transitions and official states, static demo mode with no network calls |

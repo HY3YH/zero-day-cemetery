@@ -1,6 +1,6 @@
 # Kiro development evidence
 
-This is the long form of the Devpost answer to "How did you use Kiro?" for Zero-Day Cemetery. Each claim points to a file in this repository or to the [testing report](testing-report.md). The final gate on 2026-12-01 (22:08 JST) covers the 2026-12-01 code changes and the property-based tests described here. It does not cover a run of the custom review agent, and hook runs are not logged.
+This is the long form of the Devpost answer to "How did you use Kiro?" for Zero-Day Cemetery. Each claim points to a file in this repository or to the [testing report](testing-report.md). The final gate on 2026-12-02 (01:06 JST) covers the 2026-12-01 code changes and the property-based tests described here. It does not cover a run of the custom review agent, and hook runs are not logged.
 
 ## At a glance
 
@@ -75,7 +75,7 @@ The spec adds a rule of the same kind. requirements.md defines internal priority
 |---|---|---|---|
 | `evidence-integrity.json` (Evidence Integrity Guard) | `SessionStart` | Agent prompt: never infer known exploitation from CVSS or EPSS alone, keep official state separate from fictional simulation state, and label every synthetic record | Observed firing at the start of the 2026-12-01 session |
 | `test-after-spec-task.json` (Test After Spec Task) | `PostTaskExec` | Command `npm test`, 180-second timeout | Configured. Its runs are not logged in the repository |
-| `secret-guard-before-publish.json` (Secret Guard Before Commit/Push) | `PreToolUse`, matched on the shell tool | Command `node scripts/secret-guard.mjs --hook`, 30-second timeout | Added on 2026-12-01. Hook runs are not logged. The same scan, run by hand with `--all` at the final gate, checked 156 files and reported no findings |
+| `secret-guard-before-publish.json` (Secret Guard Before Commit/Push) | `PreToolUse`, matched on the shell tool | Command `node scripts/secret-guard.mjs --hook`, 30-second timeout | Added on 2026-12-01. Hook runs are not logged. The same scan, run by hand with `--all` at the final gate, checked 158 files and reported no findings |
 
 The secret guard script (`scripts/secret-guard.mjs`) has no dependencies. As written, in hook mode it reads the pending tool call from stdin and scans only when the command runs `git commit`, `git push`, or `gh repo create`. It checks every file Git would publish (tracked, staged, or untracked and not ignored) for AWS access key IDs, private key blocks, GitHub tokens, OpenAI-style keys, Slack tokens, Google API keys, Stripe live keys, and absolute home-directory paths. It also flags any `.env` file other than `.env.example`. Findings print `file:line` and the rule name, never the matched value, and exit code 2 blocks the command. `node scripts/secret-guard.mjs --all` runs the same scan by hand.
 
@@ -114,7 +114,7 @@ Sub-agent reports are not committed. The repository shows their effects (fixes, 
 
 ## Tests as evidence
 
-At the final gate on 2026-12-01 (22:08 JST), on macOS with Node.js v24.21.0 and npm 11.19.0, `npm run build` exited 0, `npm test` passed 241 tests in 26 files with 0 failures (shared 142 in 10 files, server 39 in 6, web 60 in 10), `npm audit` found 0 vulnerabilities, and the secret guard (`node scripts/secret-guard.mjs --all`) reported no findings. Environment, commands, and the list of checks that were not run are in the [testing report](testing-report.md).
+At the final gate on 2026-12-02 (01:06 JST), on macOS with Node.js v24.21.0 and npm 11.19.0, `npm run build` exited 0, `npm test` passed 242 tests in 26 files with 0 failures (shared 142 in 10 files, server 39 in 6, web 61 in 10), `npm audit` found 0 vulnerabilities, and the secret guard (`node scripts/secret-guard.mjs --all`) reported no findings. Environment, commands, and the list of checks that were not run are in the [testing report](testing-report.md).
 
 ### Deterministic by design
 
@@ -174,7 +174,7 @@ Limit: the server mostly runs its own compatible priority code (gap G3), so P3 a
 
 ## Work verified on 2026-12-01
 
-These changes were made on 2026-12-01. The final gate (22:08 JST) ran their tests, and all passed. The last two rows have no tests: the custom agent has no saved review run, and hook runs are not logged.
+These changes were made on 2026-12-01, except the page-scroll fix, which was made early on 2026-12-02 (JST) while recording the demo video. The final gate (2026-12-02, 01:06 JST) ran their tests, and all passed. The last two rows have no tests: the custom agent has no saved review run, and hook runs are not logged.
 
 | Change | Main files | Tests in the repository |
 |---|---|---|
@@ -184,6 +184,7 @@ These changes were made on 2026-12-01. The final gate (22:08 JST) ran their test
 | Hosted static demo build (`VITE_STATIC_DEMO=true`): the API client serves browser data instead of making requests | `packages/web/src/lib/api-client.ts`, `packages/web/src/components/app-shell.tsx` | `packages/web/src/sandbox.test.tsx` |
 | Cemetery additions: tombstones with aria-hidden ornaments, a legend, a sort control, quick filters, a first-visit card | `packages/web/src/pages/cemetery-page.tsx`, `packages/web/src/components/haunted-art.tsx` | `packages/web/src/cemetery-ui.test.tsx` |
 | Readability and theme: larger small text, higher contrast, readable audit details | `packages/web/src/lib/audit-format.ts`, `packages/web/src/styles/` | `packages/web/src/lib/audit-format.test.ts` |
+| Page-scroll fix: a newly opened view starts at its top instead of keeping the previous view's scroll position | `packages/web/src/App.tsx` | `packages/web/src/App.test.tsx` (failed before the fix) |
 | Property-based tests | `packages/shared/test/properties.test.ts` | The file itself |
 | Custom agent | `.kiro/agents/evidence-integrity-reviewer.md` | One recorded review run; see the testing report |
 | Secret guard hook | `.kiro/hooks/secret-guard-before-publish.json`, `scripts/secret-guard.mjs` | None. No hook run is logged; the `--all` scan result is under [Agent hooks](#agent-hooks) |
@@ -220,7 +221,7 @@ The shared generator, which only tests use, still emits IDs with years 2020 to 2
 | Failed verification reopens a record; verified closure remediates it and needs new evidence | Implemented, tested, and run through the API | Shared state-machine tests; `api.test.ts` (new evidence after a failed verification); API lifecycle run in the testing report |
 | Core workflows need no keys, accounts, paid services, or feeds | Verified locally | Defaults `ENABLE_LIVE_FEEDS=false` and `AI_PROVIDER=none`; offline workflow in `api.test.ts`; headless Chromium smoke |
 | Local AI answers are grounded and refuse attack automation | Implemented and tested | `ai-fallback.test.ts`, `security.test.ts` |
-| Build, tests, audit, and the secret guard scan pass | Verified at the final gate, 2026-12-01 (22:08 JST) | [Tests as evidence](#tests-as-evidence); [Testing report](testing-report.md) |
+| Build, tests, audit, and the secret guard scan pass | Verified at the final gate, 2026-12-02 (01:06 JST) | [Tests as evidence](#tests-as-evidence); [Testing report](testing-report.md) |
 | The app uses live threat intelligence | Not exercised | Parsers are tested with fixtures only |
 | External AI answers | Not exercised | Never called; the UI never sends `allowExternal` |
 | The UI is accessible | Partly tested | Landmark, skip-link, and dialog-focus tests; no axe run or manual review |

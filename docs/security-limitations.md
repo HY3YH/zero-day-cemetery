@@ -29,7 +29,7 @@ Controls present in the code:
 | Outbound requests | HTTPS host allowlist, refused redirects, timeouts, response caps, bounded retries | Parsers and the failure path only |
 | Publishing | Secret guard script and Kiro hook (see [Publishing safeguards](#publishing-safeguards)) | No |
 
-The tests for these controls are in `packages/server/tests/` (`security.test.ts`, `exports.test.ts`, `ai-fallback.test.ts`, `api.test.ts`, `adapters.test.ts`). The final gate on 2026-12-01 (22:08 JST) passed 241 automated tests in 26 files with 0 failures, `npm audit` reported 0 known vulnerabilities, and the secret guard (`node scripts/secret-guard.mjs --all`) reported no findings; the [Testing report](testing-report.md) has the details. No penetration test or external security review is recorded.
+The tests for these controls are in `packages/server/tests/` (`security.test.ts`, `exports.test.ts`, `ai-fallback.test.ts`, `api.test.ts`, `adapters.test.ts`). The final gate on 2026-12-02 (01:06 JST) passed 242 automated tests in 26 files with 0 failures, `npm audit` reported 0 known vulnerabilities, and the secret guard (`node scripts/secret-guard.mjs --all`) reported no findings; the [Testing report](testing-report.md) has the details. No penetration test or external security review is recorded.
 
 ## Defensive-use boundary
 
@@ -235,7 +235,7 @@ As built: React escaping, no raw HTML sinks, `https`-only provenance links, a 2-
 
 These safeguards keep secrets and local data out of the public repository:
 
-- **Secret guard script.** `node scripts/secret-guard.mjs --all` scans every file Git would publish: tracked, staged, and untracked files that are not ignored. It looks for AWS access key IDs, private key blocks, GitHub tokens, OpenAI-style keys, Slack tokens, Google API keys, Stripe live keys, and absolute macOS or Linux home-directory paths. Any `.env` or `.env.*` file other than `.env.example` is also a finding. It prints `file:line` and the rule name, never the matched value, and exits with code 2 when it finds anything. At the final gate on 2026-12-01 (22:08 JST) it scanned 156 files and reported no findings.
+- **Secret guard script.** `node scripts/secret-guard.mjs --all` scans every file Git would publish: tracked, staged, and untracked files that are not ignored. It looks for AWS access key IDs, private key blocks, GitHub tokens, OpenAI-style keys, Slack tokens, Google API keys, Stripe live keys, and absolute macOS or Linux home-directory paths. Any `.env` or `.env.*` file other than `.env.example` is also a finding. It prints `file:line` and the rule name, never the matched value, and exits with code 2 when it finds anything. At the final gate on 2026-12-02 (01:06 JST) it scanned 158 files and reported no findings.
 - **Kiro hook.** `.kiro/hooks/secret-guard-before-publish.json` is a PreToolUse hook on the agent's shell tool. It runs `node scripts/secret-guard.mjs --hook` with a 30-second timeout. The scan runs only when the pending command contains `git commit`, `git push`, or `gh repo create`, and exit code 2 blocks the command. Hook runs are not logged.
 - **`.gitignore`.** It ignores `.env`, `.env.local`, `*.sqlite`, `*.sqlite-wal`, `*.sqlite-shm`, `*.sqlite-journal`, and `*.db`, along with `node_modules/`, `dist/`, logs, coverage, and Playwright output.
 

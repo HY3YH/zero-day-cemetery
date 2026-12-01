@@ -9,7 +9,7 @@ Built with Kiro for Kiroween 2026.
 - **Live demo:** <https://hy3yh.github.io/zero-day-cemetery/>. A static, browser-only build with synthetic data only. It makes no API, feed, or AI requests, and remediation changes run in a browser sandbox that resets on reload.
 - **Demo video:** linked here once it is published on YouTube.
 
-**Status:** working local-first app. At the final gate on 2026-12-01 (22:08 JST), on macOS with Node.js v24.21.0 and npm 11.19.0, `npm run build` succeeded, `npm test` passed 241 tests in 26 files with 0 failures (shared 142 in 10 files, server 39 in 6, web 60 in 10), `npm audit` reported 0 known vulnerabilities, and the secret guard (`node scripts/secret-guard.mjs --all`) reported no findings. The [testing report](docs/testing-report.md) has the details and lists what was not run.
+**Status:** working local-first app. At the final gate on 2026-12-02 (01:06 JST), on macOS with Node.js v24.21.0 and npm 11.19.0, `npm run build` succeeded, `npm test` passed 242 tests in 26 files with 0 failures (shared 142 in 10 files, server 39 in 6, web 61 in 10), `npm audit` reported 0 known vulnerabilities, and the secret guard (`node scripts/secret-guard.mjs --all`) reported no findings. The [testing report](docs/testing-report.md) has the details and lists what was not run.
 
 ## Screenshots
 

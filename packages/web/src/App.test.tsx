@@ -1,5 +1,6 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { vi } from 'vitest';
 import { App } from './App';
 import { AppProviders } from './state/app-providers';
 
@@ -26,6 +27,27 @@ describe('application navigation', () => {
     for (const [navigationLabel, heading] of destinations) {
       await user.click(screen.getByRole('button', { name: navigationLabel }));
       expect(await screen.findByRole('heading', { name: heading })).toBeTruthy();
+    }
+  });
+
+  it('opens a newly selected view at the top instead of the previous scroll position', async () => {
+    const user = userEvent.setup();
+    const rootScrollWrites: number[] = [];
+    const scrollTopSetter = vi.spyOn(Element.prototype, 'scrollTop', 'set').mockImplementation(function record(this: Element, value: number) {
+      if (this === document.documentElement) rootScrollWrites.push(value);
+    });
+    try {
+      renderApp();
+      await screen.findByRole('heading', { name: 'The living cemetery' });
+      expect(rootScrollWrites).toEqual([]);
+
+      await user.click(screen.getByRole('button', { name: 'Zombie Outbreak Simulator' }));
+      expect(await screen.findByRole('heading', { name: 'Zombie outbreak simulator' })).toBeTruthy();
+      await waitFor(() => expect(rootScrollWrites).toEqual([0]));
+      // The jump to the top must not inherit the global smooth scrolling.
+      expect(document.documentElement.style.scrollBehavior).toBe('');
+    } finally {
+      scrollTopSetter.mockRestore();
     }
   });
 });
