@@ -1,13 +1,13 @@
 # Kiro development evidence
 
-This is the long form of the Devpost answer to "How did you use Kiro?" for Zero-Day Cemetery. Each claim points to a file in this repository or to the [testing report](testing-report.md). The final gate on 2026-12-01 (15:21 JST) covers the 2026-12-01 code changes and the property-based tests described here. It does not cover a run of the custom review agent, and hook runs are not logged.
+This is the long form of the Devpost answer to "How did you use Kiro?" for Zero-Day Cemetery. Each claim points to a file in this repository or to the [testing report](testing-report.md). The final gate on 2026-12-01 (22:08 JST) covers the 2026-12-01 code changes and the property-based tests described here. It does not cover a run of the custom review agent, and hook runs are not logged.
 
 ## At a glance
 
 | Kiro feature | Used | Evidence in the repository | Details |
 |---|---|---|---|
 | Kiro IDE agent sessions | Yes | The code, tests, and docs they produced; no transcripts are committed | [Kiro surfaces](#kiro-surfaces) |
-| Kiro CLI, Kiro Web, Kiro Crew | `[AUTHOR: yes or no for each]` | | [Kiro surfaces](#kiro-surfaces) |
+| Kiro CLI, Kiro Web, Kiro Crew | Not recorded | The repository holds no artifacts from these clients | [Kiro surfaces](#kiro-surfaces) |
 | Spec-driven development | Yes | `.kiro/specs/zero-day-cemetery/` | [Spec-driven development](#spec-driven-development) |
 | Steering | Yes | `.kiro/steering/` | [Steering](#steering) |
 | Agent hooks | Yes | `.kiro/hooks/` | [Agent hooks](#agent-hooks) |
@@ -22,7 +22,7 @@ This is the long form of the Devpost answer to "How did you use Kiro?" for Zero-
 - Development ran in Kiro IDE agent sessions. The main session read the spec, edited code, ran the build and tests, and dispatched sub-agents.
 - The steering files have no front matter, so Kiro includes them in every session by default. The sub-agent sessions on 2026-12-01 received them too.
 - No session transcripts are committed. Session events in this document, such as a hook firing or a sub-agent finding, are reported by the session. Their results are in the code and tests.
-- `[AUTHOR: say whether you also used Kiro CLI, Kiro Web, or Kiro Crew, and for which tasks. Delete this line if you did not.]`
+- The repository holds no artifacts from Kiro CLI, Kiro Web, or Kiro Crew, so this document makes no claim about them.
 
 ## Spec-driven development
 
@@ -114,7 +114,7 @@ Sub-agent reports are not committed. The repository shows their effects (fixes, 
 
 ## Tests as evidence
 
-At the final gate on 2026-12-01 (15:21 JST), on macOS with Node.js v24.21.0 and npm 11.19.0, `npm run build` exited 0, `npm test` passed 239 tests in 25 files with 0 failures (shared 142 in 10 files, server 39 in 6, web 58 in 9), `npm audit` found 0 vulnerabilities, and the secret guard (`node scripts/secret-guard.mjs --all`) reported no findings. Environment, commands, and the list of checks that were not run are in the [testing report](testing-report.md).
+At the final gate on 2026-12-01 (22:08 JST), on macOS with Node.js v24.21.0 and npm 11.19.0, `npm run build` exited 0, `npm test` passed 241 tests in 26 files with 0 failures (shared 142 in 10 files, server 39 in 6, web 60 in 10), `npm audit` found 0 vulnerabilities, and the secret guard (`node scripts/secret-guard.mjs --all`) reported no findings. Environment, commands, and the list of checks that were not run are in the [testing report](testing-report.md).
 
 ### Deterministic by design
 
@@ -174,7 +174,7 @@ Limit: the server mostly runs its own compatible priority code (gap G3), so P3 a
 
 ## Work verified on 2026-12-01
 
-These changes were made on 2026-12-01. The final gate (15:21 JST) ran their tests, and all passed. The last two rows have no tests: the custom agent has no saved review run, and hook runs are not logged.
+These changes were made on 2026-12-01. The final gate (22:08 JST) ran their tests, and all passed. The last two rows have no tests: the custom agent has no saved review run, and hook runs are not logged.
 
 | Change | Main files | Tests in the repository |
 |---|---|---|
@@ -220,7 +220,7 @@ The shared generator, which only tests use, still emits IDs with years 2020 to 2
 | Failed verification reopens a record; verified closure remediates it and needs new evidence | Implemented, tested, and run through the API | Shared state-machine tests; `api.test.ts` (new evidence after a failed verification); API lifecycle run in the testing report |
 | Core workflows need no keys, accounts, paid services, or feeds | Verified locally | Defaults `ENABLE_LIVE_FEEDS=false` and `AI_PROVIDER=none`; offline workflow in `api.test.ts`; headless Chromium smoke |
 | Local AI answers are grounded and refuse attack automation | Implemented and tested | `ai-fallback.test.ts`, `security.test.ts` |
-| Build, tests, audit, and the secret guard scan pass | Verified at the final gate, 2026-12-01 (15:21 JST) | [Tests as evidence](#tests-as-evidence); [Testing report](testing-report.md) |
+| Build, tests, audit, and the secret guard scan pass | Verified at the final gate, 2026-12-01 (22:08 JST) | [Tests as evidence](#tests-as-evidence); [Testing report](testing-report.md) |
 | The app uses live threat intelligence | Not exercised | Parsers are tested with fixtures only |
 | External AI answers | Not exercised | Never called; the UI never sends `allowExternal` |
 | The UI is accessible | Partly tested | Landmark, skip-link, and dialog-focus tests; no axe run or manual review |
@@ -229,11 +229,13 @@ The shared generator, which only tests use, still emits IDs with years 2020 to 2
 | The custom agent reviewed the docs | No evidence in the repository | Definition only |
 | CI checks every change | Not active | No CI runs on GitHub |
 
-## Reflections
+## Observations from this build
 
-- `[AUTHOR: what worked best with Kiro on this project, in your own words.]`
-- `[AUTHOR: spec-driven development compared with vibe coding. Where did the spec and the handoff list help, and where was free-form prompting faster?]`
-- `[AUTHOR: what you would set up differently next time.]`
+- Steering rules had the most effect where they could become code. The evidence rule in `product.md` now lives in the state derivation, the import validation, the local AI wording, and the UI labels, and tests pin each of those.
+- The spec and the handoff list in `tasks.md` let the 2026-12-01 session start from the first open item, gap G4, instead of rediscovering the state of the project.
+- Reading the as-built code with context-gatherer sub-agents found connected-mode defects that neither the task list nor the tests had caught.
+- The custom reviewer agent found two blockers on the published demo, an invented retrieval time and a "Live source" label on imported records, after every automated test had passed.
+- Parallel sub-agents worked best with a fixed list of files each and one verified fact sheet. The documentation writers still reported several places where the fact sheet and the code disagreed, and the code won each time.
 
 ## Related documents
 

@@ -77,7 +77,7 @@ The JSON import route also rejects `isKev: true`.
 
 **Property-based tests.** The fast-check properties use a fixed seed and 300 runs each, so every run sees the same inputs. P1 checks R4.6 over random CVSS, EPSS, severity, and exposure values. P4 checks that raising one risk factor never lowers the internal priority.
 
-**Regression tests that failed first.** Each connected-mode fix came with a regression test, and each of those tests failed when its defect was put back. The other fixes got regression tests written alongside them. At the final gate (2026-12-01, 15:21 JST), `npm run build` exited 0, `npm test` passed 239 tests in 25 files with 0 failures, `npm audit` found 0 vulnerabilities, and the secret guard reported no findings.
+**Regression tests that failed first.** Each connected-mode fix came with a regression test, and each of those tests failed when its defect was put back. The other fixes got regression tests written alongside them. At the final gate (2026-12-01, 22:08 JST), `npm run build` exited 0, `npm test` passed 241 tests in 26 files with 0 failures, `npm audit` found 0 vulnerabilities, and the secret guard reported no findings.
 
 We did not use MCP servers or Kiro powers.
 

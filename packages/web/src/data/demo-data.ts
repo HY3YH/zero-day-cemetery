@@ -13,6 +13,15 @@ import type {
 
 export const DEMO_REFERENCE_TIME = '2026-10-31T20:26:00.000Z';
 
+/** CVSS v3 qualitative severity bands. */
+function severityForCvss(score: number): Severity {
+  if (score === 0) return 'NONE';
+  if (score < 4) return 'LOW';
+  if (score < 7) return 'MEDIUM';
+  if (score < 9) return 'HIGH';
+  return 'CRITICAL';
+}
+
 export const demoAssets: Asset[] = [
   {
     id: 'asset-gateway-01',
@@ -198,6 +207,11 @@ export const demoVulnerabilities: Vulnerability[] = Array.from({ length: 48 }, (
   const month = String((index % 12) + 1).padStart(2, '0');
   const day = String((index % 27) + 1).padStart(2, '0');
   const revision = Math.floor(index / blueprints.length) + 1;
+  // Later revisions shift the scores slightly. Severity, percentile, and the priority breakdown are
+  // derived from the shifted values, so every number shown for a record agrees with the others.
+  const cvss = blueprint.cvss === null ? null : Math.max(0, Number((blueprint.cvss - (revision - 1) * 0.1).toFixed(1)));
+  const epss = blueprint.epss === null ? null : Math.max(0, Number((blueprint.epss - (revision - 1) * 0.008).toFixed(3)));
+  const scored: Blueprint = { ...blueprint, cvss, epss, severity: cvss === null ? blueprint.severity : severityForCvss(cvss) };
   return {
     id,
     summary: blueprint.summary,
@@ -205,10 +219,10 @@ export const demoVulnerabilities: Vulnerability[] = Array.from({ length: 48 }, (
     vendor: blueprint.vendor,
     product: blueprint.product,
     publishedAt: `${year}-${month}-${day}T12:00:00.000Z`,
-    cvss: blueprint.cvss === null ? null : Math.max(0, Number((blueprint.cvss - (revision - 1) * 0.1).toFixed(1))),
-    severity: blueprint.severity,
-    epss: blueprint.epss === null ? null : Math.max(0, Number((blueprint.epss - (revision - 1) * 0.008).toFixed(3))),
-    epssPercentile: blueprint.epss === null ? null : Math.min(0.999, Number((blueprint.epss + 0.07).toFixed(3))),
+    cvss,
+    severity: scored.severity,
+    epss,
+    epssPercentile: epss === null ? null : Math.min(0.999, Number((epss + 0.07).toFixed(3))),
     isKev: blueprint.kev,
     exploitationEvidence: blueprint.evidence,
     officialState: blueprint.state,
@@ -229,7 +243,7 @@ export const demoVulnerabilities: Vulnerability[] = Array.from({ length: 48 }, (
       updatedAt: `2026-10-${String((index % 28) + 1).padStart(2, '0')}T08:00:00.000Z`,
       kind: 'synthetic-seed',
     }],
-    priority: priorityFor(blueprint, assets),
+    priority: priorityFor(scored, assets),
     fictionalPresentation: blueprint.state === 'REMEDIATED'
       ? 'Peaceful memorial glow'
       : blueprint.state === 'KNOWN_EXPLOITED'

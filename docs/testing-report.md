@@ -2,7 +2,7 @@
 
 ## Report status
 
-**Execution status: PASS (local, offline).** The production build, every automated suite, the dependency audit, and the secret guard passed at the final gate on 2026-12-01. The demo path was also run end to end in headless Chromium against the real API. The static browser-only build was checked the same way, both locally and at its public URL after deployment. The project's custom evidence-integrity reviewer agent reviewed the judge-facing docs and UI copy, and the findings that mattered were fixed before the final gate. Live threat feeds and external AI were disabled on purpose. This report covers the offline, synthetic-data default only.
+**Execution status: PASS (local, offline).** The production build, every automated suite, the dependency audit, and the secret guard passed at the final gate on 2026-12-01 (22:08 JST). After the gate, the demo path was run end to end in headless Chromium against the real API on a fresh seed, and the static browser-only build was checked at its public URL after deployment. Both runs took place at 23:56 JST. The project's custom evidence-integrity reviewer agent reviewed the judge-facing docs and UI copy earlier the same day, and the findings that mattered were fixed before the final gate. Live threat feeds and external AI were disabled on purpose. This report covers the offline, synthetic-data default only.
 
 Only executed checks are reported as PASS. Checks that were not run are listed under [Not executed](#not-executed).
 
@@ -10,7 +10,7 @@ Only executed checks are reported as PASS. Checks that were not run are listed u
 
 | Field | Value |
 |---|---|
-| Final gate time | 2026-12-01T06:21:00Z UTC (2026-12-01 15:21 JST) |
+| Final gate time | 2026-12-01T13:08:53Z UTC (2026-12-01 22:08 JST) |
 | Operating system | macOS (darwin) |
 | Node.js | v24.21.0 |
 | npm | 11.19.0 |
@@ -23,16 +23,16 @@ Only executed checks are reported as PASS. Checks that were not run are listed u
 
 | Command | Status | Result |
 |---|---|---|
-| `npm run build` (shared, then server, then web) | PASS | Exit 0. Shared and server `tsc`; web `tsc --noEmit` and `vite build`. Bundle: JS 465.53 kB (141.33 kB gzip), CSS 121.27 kB (27.31 kB gzip) |
-| `npm test` (all workspaces) | PASS | **239 passed, 0 failed, in 25 files**: shared 142 (10 files), server 39 (6 files), web 58 (9 files) |
+| `npm run build` (shared, then server, then web) | PASS | Exit 0. Shared and server `tsc`; web `tsc --noEmit` and `vite build`. Bundle: JS 465.68 kB (141.42 kB gzip), CSS 121.27 kB (27.31 kB gzip) |
+| `npm test` (all workspaces) | PASS | **241 passed, 0 failed, in 26 files**: shared 142 (10 files), server 39 (6 files), web 60 (10 files) |
 | `npm audit` | PASS | `found 0 vulnerabilities` |
-| `node scripts/secret-guard.mjs --all` | PASS | 157 files scanned, no secrets or local paths found |
+| `node scripts/secret-guard.mjs --all` | PASS | 158 files scanned, no secrets or local paths found |
 
 An earlier cycle on 2026-12-01 also booted the compiled server (`node dist/index.js`) and checked the production security headers and the CORS allowlist. That check was not repeated after the later fixes, which did not touch the security middleware.
 
 ## Demo path in the browser, connected to the real API
 
-Run on 2026-12-01 at 13:53 JST (AI Gravedigger at 14:26 JST) with `tsx src/index.ts` on a freshly seeded database and the Vite dev server. All values are synthetic. The later fixes changed labels for non-synthetic records and demo source cards only; the seeded demo path below does not use either.
+Run on 2026-12-01 at 23:56 JST, after the final gate, with `tsx src/index.ts` on a freshly seeded database and the Vite dev server. All values are synthetic. The same run produced the screenshots in `docs/screenshots/`.
 
 | Step | Status | Observed |
 |---|---|---|
@@ -43,22 +43,23 @@ Run on 2026-12-01 at 13:53 JST (AI Gravedigger at 14:26 JST) with `tsx src/index
 | Low severity, high priority | PASS | CVE-2099-10399: LOW, Known Exploited from a synthetic KEV flag, internal priority 80.56 |
 | Simulator (API) | PASS | "Isolate, then patch" with default inputs: LOW impact tier, 24 systems, 3 days against a 21-day baseline, 97.8% exposure reduction, labeled "Hypothetical simulation — not exploitation evidence.", no fallback notice |
 | AI Gravedigger | PASS | "Evidence review · CVE-2099-10131" from `deterministic-local`, stating "Known exploitation is not established by the available record." |
-| Patch Necromancer | PASS | CVE-2099-10019: Start work, Send to verification, "Verification failed · reopen" (official state Reopened), Return to work, Send to verification, "Verification succeeded" (Remediated). Every step showed "Remediation saved" |
-| Cemetery after remediation | PASS | The CVE-2099-10019 grave shows official state Remediated, and the ghost summary says to preserve its verification evidence |
+| Patch Necromancer | PASS | CVE-2099-10019: Start work, Send to verification, "Verification failed · reopen" (official state Reopened; preview "1 failed verification remains reopened until corrected."), Return to work, Send to verification, "Verification succeeded" (Remediated). Every step showed "Remediation saved" |
+| Cemetery after remediation | PASS | The CVE-2099-10019 grave shows official state Remediated |
 | Audit trail | PASS | "Remediation updated" rows such as "VERIFYING → VERIFIED · official state REMEDIATED · evidence recorded", actor `local-user` |
 | Humor and motion off | PASS | "OPERATIONAL SUMMARY · CVE-2099-10057 …"; footer "Humor off · Motion reduced" |
 
 ## Static browser-only build
 
-Built after the final gate with `export VITE_STATIC_DEMO=true && npm run build --workspace @zdc/web -- --base=/zero-day-cemetery/` and served by `vite preview`, on 2026-12-01 at about 15:25 JST.
+Built after the final gate with `export VITE_STATIC_DEMO=true && npm run build --workspace @zdc/web -- --base=/zero-day-cemetery/`, deployed to the `gh-pages` branch (live at 23:51 JST), and checked at https://hy3yh.github.io/zero-day-cemetery/ at 23:56 JST.
 
 | Check | Status | Observed |
 |---|---|---|
 | Mode labels | PASS | Sidebar STATIC BROWSER DEMO; banner "Hosted demo: synthetic data only" |
 | Records | PASS | 48 browser records; top grave CVE-2099-12000 (Known Exploited from a synthetic KEV flag, 95.62) |
-| Browser sandbox | PASS | task-002 failed verification: "task-002 is now Failed. CVE-2099-12001 official state in this tab: Reopened. Nothing was sent to a server." The grave then shows Reopened |
+| Browser sandbox | PASS | task-002 failed verification: "task-002 is now Failed. CVE-2099-12001 official state in this tab: Reopened. Nothing was sent to a server." The grave then shows Reopened. The preview reads "2 failed verifications remain reopened until corrected." because the demo data already holds one failed task |
 | Simulator | PASS | Same result as the API for the default inputs, with the hypothetical label |
 | AI Gravedigger | PASS | Answered by "Local deterministic fallback" |
+| Source cards | PASS | All 4 cards read "Never retrieved"; none shows a retrieval time |
 | Network | PASS | 0 API requests and 0 cross-origin requests during the whole run |
 | Errors | PASS | No page errors or console errors |
 
@@ -66,11 +67,11 @@ Built after the final gate with `export VITE_STATIC_DEMO=true && npm run build -
 
 | Item | Status | Observed |
 |---|---|---|
-| Public repository | PASS | https://github.com/HY3YH/zero-day-cemetery, first commit `4bec1e2` on `main`, pushed 2026-12-01. GitHub reports visibility public, default branch `main`, and license MIT |
+| Public repository | PASS | https://github.com/HY3YH/zero-day-cemetery. First commit `4bec1e2` on `main` on 2026-12-01, followed by fix commits the same day. GitHub reports visibility public, default branch `main`, and license MIT |
 | Secret guard before publishing | PASS | `node scripts/secret-guard.mjs --all` ran before each push with no findings |
 | Excluded from the push | Noted | `.github/workflows/` stays local: the publishing token lacks GitHub's `workflow` scope |
 | Hosted demo | PASS | https://hy3yh.github.io/zero-day-cemetery/ serves the static build from the `gh-pages` branch. GitHub reports the Pages status as built |
-| Hosted demo in a browser | PASS | The checks in [Static browser-only build](#static-browser-only-build) were run against the public URL after deployment: HTTP 200, STATIC BROWSER DEMO, 48 graves, sandbox reopen, simulator label, 0 API and 0 cross-origin requests, no page errors |
+| Hosted demo in a browser | PASS | See [Static browser-only build](#static-browser-only-build) |
 
 ## Evidence integrity review
 
@@ -101,6 +102,8 @@ The reviewer was not re-run after the fixes, so no PASS verdict is claimed. The 
 | Same file › says a source was never retrieved instead of showing a placeholder time | Sources that never returned data showed an invented "Retrieved" time | Yes |
 | Same file › moves focus to the main region without leaving the current page | The skip link changed the URL hash and routed every page back to the cemetery | Yes |
 | `packages/web/src/lib/provenance-label.test.ts` (3 tests) | Reviewer findings F1 and F2 | Yes, checked by reintroducing both defects |
+| `packages/web/src/data/demo-data.test.ts` › keep severity, percentile, and the priority breakdown consistent with the CVSS and EPSS they show | Later browser demo records showed a shifted CVSS (for example 9.6) while their severity band and priority breakdown still used the original value (9.8) | Yes, checked by reverting the fix |
+| Same file › uses the singular when one failed verification is reopened | The remediation preview read "1 failed verification remain reopened" | Yes, checked by reverting the fix |
 | `packages/server/tests/api.test.ts` › requires new evidence to close a task after a failed verification | The stored failure text satisfied the evidence check, so a task could move from VERIFYING to VERIFIED without new evidence | Written with the fix; not run against the old code |
 | `packages/server/tests/simulation.test.ts` › control-based strategies › never weaken a stronger existing control | The control bonus was capped at 95%, so with a 98% control the "Compensating control" outcome was worse than the baseline. Found by the property-based-testing sub-agent | Written with the fix; not run against the old code |
 | `packages/server/tests/simulation.test.ts` and `packages/web/src/lib/simulation-mapping.test.ts` | G1: simulator strategies meant different things in API and browser modes | Written with the fix |
@@ -136,7 +139,7 @@ The reviewer was not re-run after the fixes, so no PASS verdict is claimed. The 
 | `security.test.ts` | KEV and confirmed-evidence import forgery rejected, unknown fields rejected, report minimization, bearer-token gate, no secret echo |
 | `simulation.test.ts` | One model profile per strategy, risk acceptance equals the baseline, determinism, reduction bounds, label on every strategy, control bonus never weakens a control |
 
-### `@zdc/web`: 58 tests, 9 files
+### `@zdc/web`: 60 tests, 10 files
 
 | File | Focus |
 |---|---|
@@ -144,6 +147,7 @@ The reviewer was not re-run after the fixes, so no PASS verdict is claimed. The 
 | `connected-mode.test.tsx` | API data replacing fallback data, synthetic labels, asset IDs, "Never retrieved", skip link behavior |
 | `cemetery-ui.test.tsx` | Sorting, quick filters, synthetic labels on every grave, the legend, the first-visit card, humor off |
 | `sandbox.test.tsx` | Browser sandbox transitions and official states, static demo mode with no network calls |
+| `data/demo-data.test.ts` | Browser demo records keep CVSS, severity, percentile, and priority breakdown consistent; remediation preview wording |
 | `lib/provenance-label.test.ts` | Only feed adapters count as live provenance; demo source cards show no retrieval time |
 | `lib/simulation-mapping.test.ts` | Strategy mapping, response mapping, browser model parity with the API |
 | `lib/audit-format.test.ts` | Readable audit actions and details; raw values kept in exports |

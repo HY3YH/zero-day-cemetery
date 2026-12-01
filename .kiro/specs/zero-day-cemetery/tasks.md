@@ -2,7 +2,7 @@
 
 Statuses: `[ ]` queued, `[-]` partial, `[x]` complete, `[!]` blocked.
 
-**Last verified (2026-12-01 15:21 JST, local, offline):** `npm run build` PASS · `npm test` 239/239 PASS in 25 files (shared 142, server 39, web 58) · `npm audit` 0 vulnerabilities · `node scripts/secret-guard.mjs --all` clean. Published: https://github.com/HY3YH/zero-day-cemetery and https://hy3yh.github.io/zero-day-cemetery/ (live demo verified in a browser). Evidence: `docs/testing-report.md`.
+**Last verified (2026-12-01 22:08 JST, local, offline):** `npm run build` PASS · `npm test` 241/241 PASS in 26 files (shared 142, server 39, web 60) · `npm audit` 0 vulnerabilities · `node scripts/secret-guard.mjs --all` clean. Published: https://github.com/HY3YH/zero-day-cemetery and https://hy3yh.github.io/zero-day-cemetery/ (live demo verified in a browser). Evidence: `docs/testing-report.md`.
 
 ## Phase 1 — Spec and engineering foundation
 

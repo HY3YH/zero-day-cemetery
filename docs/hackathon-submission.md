@@ -1,6 +1,6 @@
 # Kiroween 2026 submission: Zero-Day Cemetery
 
-Paste-ready text for the Devpost form, with the checklist and evidence behind it. Fill in every `[AUTHOR: …]`, `[TEAM / MEMBERS]`, and `[YOUTUBE URL]` placeholder before you submit. The text describes behavior that exists in the repository. Gaps are listed under [Honest status](#honest-status).
+Paste-ready text for the Devpost form, with the checklist and evidence behind it. The "About the project" block can be pasted as is. Before you submit, fill in `[TEAM / MEMBERS]`, `[YOUTUBE URL]`, and the `[AUTHOR: …]` decisions in the checklist and bonus sections. The text describes behavior that exists in the repository. Gaps are listed under [Honest status](#honest-status).
 
 **Deadline:** Friday, December 4, 2026, 2:00 PM Pacific Time.
 
@@ -71,8 +71,6 @@ Copy everything between the two horizontal rules. Links in this block are absolu
 
 ### Inspiration
 
-`[AUTHOR: one or two sentences, in your own words, on why you built this.]`
-
 Vulnerability queues mix signals that answer different questions. CVSS rates technical severity. EPSS is a probability. CISA's Known Exploited Vulnerabilities (KEV) catalog lists vulnerabilities with evidence of exploitation. Dashboards often fold all three into one red color, so a CVSS 10 reads like an active attack. We wanted a triage board that keeps the difference visible, and Kiroween gave us a reason to make it memorable.
 
 ### What it does
@@ -110,7 +108,7 @@ All demo data is synthetic and labeled. Synthetic CVE IDs use the fictional year
 - **Custom agent:** `evidence-integrity-reviewer`, created with Kiro's custom-agent-creator. It is read-only and returns file:line findings with a PASS, PASS WITH FIXES, or BLOCK verdict.
 - **Sub-agents:** context-gatherer sub-agents inventoried the as-built web app and server and found connected-mode defects. Parallel sub-agents then rewrote the docs from a verified fact sheet.
 - **Property-based tests** with fast-check for the shared domain rules. We did not use MCP servers or Kiro powers.
-- `[AUTHOR: which Kiro clients you used (IDE, CLI, Web) and what changed in your workflow.]`
+- **Kiro IDE:** the work ran in Kiro IDE agent sessions.
 
 Full write-up: https://github.com/HY3YH/zero-day-cemetery/blob/main/docs/kiro-development-evidence.md
 
@@ -129,7 +127,6 @@ Full write-up: https://github.com/HY3YH/zero-day-cemetery/blob/main/docs/kiro-de
 - Remediation is a real lifecycle: failed verification reopens the record, closure needs evidence, and every step lands in the audit trail.
 - The demo path was checked end to end in headless Chromium against the real API on a fresh seed.
 - Humor and motion can be switched off without losing any state, score, or label.
-- `[AUTHOR: anything you are personally proud of.]`
 
 ### What we learned
 
@@ -137,7 +134,6 @@ Full write-up: https://github.com/HY3YH/zero-day-cemetery/blob/main/docs/kiro-de
 - A shared domain package prevents drift only when every layer uses it directly. G1 to G3 appeared where layers kept their own copies.
 - A regression test that fails before the fix is the quickest proof that a bug is understood.
 - A written handoff list in `tasks.md` let a new session start exactly where the last one stopped.
-- `[AUTHOR: a personal lesson about building with Kiro.]`
 
 ### What's next for Zero-Day Cemetery
 
@@ -149,6 +145,8 @@ Full write-up: https://github.com/HY3YH/zero-day-cemetery/blob/main/docs/kiro-de
 - Live threat feeds against a separate database, never the synthetic demo database.
 
 ---
+
+**Optional personal additions.** The block above reads complete as is. To add your own voice, write a sentence under Inspiration (why you built this), How we used Kiro (what changed in your workflow), Accomplishments (what you are proud of), or What we learned (a personal lesson about building with Kiro).
 
 ## Judging criteria map
 
@@ -176,7 +174,7 @@ Best Startup, Best Student, Best Ghost of Kiroween Past, and Best Kiro Crew App 
 |---|---|
 | Local app (API and web) | Working. The demo path was verified in headless Chromium against the real API on a fresh seed, 2026-12-01 (JST). |
 | Hosted static demo | Browser-only build with 48 synthetic records. It contacts no server, feed, or AI provider. Remediation runs in a sandbox that resets on reload. |
-| Build, tests, audit | At the final gate on 2026-12-01 (15:21 JST), on macOS with Node.js v24.21.0 and npm 11.19.0: `npm run build` succeeded, `npm test` passed 239 tests in 25 files with 0 failures (shared 142 in 10 files, server 39 in 6, web 58 in 9), `npm audit` found 0 vulnerabilities, and the secret guard (`node scripts/secret-guard.mjs --all`) reported no findings. Details: [Testing report](testing-report.md). |
+| Build, tests, audit | At the final gate on 2026-12-01 (22:08 JST), on macOS with Node.js v24.21.0 and npm 11.19.0: `npm run build` succeeded, `npm test` passed 241 tests in 26 files with 0 failures (shared 142 in 10 files, server 39 in 6, web 60 in 10), `npm audit` found 0 vulnerabilities, and the secret guard (`node scripts/secret-guard.mjs --all`) reported no findings. Details: [Testing report](testing-report.md). |
 | Property-based tests | fast-check with fixed seed 2026 and 300 runs per property, part of the shared suite that `npm test` runs. |
 | Live threat feeds | Implemented and off by default. Never run against the real services; the parsers are tested with fixture payloads. |
 | External AI | OpenAI provider implemented, never called, and not reachable from the UI, which never sends the opt-in. Anthropic is not implemented. |
