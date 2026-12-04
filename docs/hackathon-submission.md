@@ -1,6 +1,6 @@
 # Kiroween 2026 submission: Zero-Day Cemetery
 
-Paste-ready text for the Devpost form, with the checklist and evidence behind it. The "About the project" block can be pasted as is. Before you submit, fill in `[TEAM / MEMBERS]` and the `[AUTHOR: …]` decisions in the checklist and bonus sections. The text describes behavior that exists in the repository. Gaps are listed under [Honest status](#honest-status).
+Paste-ready text for the Devpost form, with the checklist and evidence behind it. The project was submitted on 2026-12-04 (JST): <https://devpost.com/software/zero-day-cemetery>. The text describes behavior that exists in the repository. Gaps are listed under [Honest status](#honest-status).
 
 **Deadline:** Friday, December 4, 2026, 2:00 PM Pacific Time.
 
@@ -13,9 +13,10 @@ Paste-ready text for the Devpost form, with the checklist and evidence behind it
 | Repository | https://github.com/HY3YH/zero-day-cemetery |
 | Live demo | https://hy3yh.github.io/zero-day-cemetery/ (static, browser-only build, synthetic data only) |
 | Demo video | https://youtu.be/S1yu_G6DmBk (Public, 2:52) |
-| Team | `[TEAM / MEMBERS]` |
+| Team | Individual entry |
+| Devpost | https://devpost.com/software/zero-day-cemetery (Submitted) |
 | License | MIT (`LICENSE` at the repository root) |
-| Category | Recommended: Costume Contest. Alternative: Frankenstein. |
+| Category | Costume Contest (submitted). Frankenstein was the alternative. |
 
 ## Category recommendation
 
@@ -23,7 +24,7 @@ Paste-ready text for the Devpost form, with the checklist and evidence behind it
 
 **Frankenstein (alternative).** Pick this to stress the stitched-together stack: a pure TypeScript domain package, a Fastify API over SQLite, adapters for four public feeds (NVD, CISA KEV, FIRST EPSS, OSV), an AI provider interface with a deterministic local provider, and a React UI that also runs alone in the browser. The feeds and the optional OpenAI provider were never run live, so the visible proof for this category is thinner.
 
-The choice belongs to the author: `[AUTHOR: category]`.
+The project was submitted in Costume Contest.
 
 ## Kiroween 2026 requirement checklist
 
@@ -35,8 +36,8 @@ The choice belongs to the author: `[AUTHOR: category]`.
 | URL to a working app | Done: static demo | [Live demo](https://hy3yh.github.io/zero-day-cemetery/) runs in the browser; no credentials needed |
 | Write-up on how Kiro was used | Done | [Kiro development evidence](kiro-development-evidence.md); short version in the About text below |
 | Demo video under 3 minutes, public on YouTube | Done | [Public on YouTube](https://youtu.be/S1yu_G6DmBk), 2:52, captions only, recorded from the running local app by [`scripts/record-demo.mjs`](../scripts/record-demo.mjs) |
-| Devpost form fields | To do | Category, team, the text below, video URL, gallery images |
-| New project built in the submission period (Oct 30 to Dec 4, 2026) | `[AUTHOR: confirm]` | |
+| Devpost form fields | Done | Submitted on 2026-12-04 (JST) with the text below, the video URL, and six gallery images |
+| New project built in the submission period (Oct 30 to Dec 4, 2026) | Confirmed by the author on the Devpost form | The earliest project files date from 2026-10-31 (JST) |
 
 Before you press Submit, open the repository and the live demo in a private browser window and confirm that both load.
 
@@ -163,11 +164,11 @@ Full write-up: https://github.com/HY3YH/zero-day-cemetery/blob/main/docs/kiro-de
 
 | Prize | What to do | Material |
 |---|---|---|
-| Social Blitz | Post about the project with #KiroweenHackathon26 and add the post link to the form | [Social posts](social-posts.md) (drafts); `[AUTHOR: post URL]` |
-| Bonus Blog | Publish the blog post and add its URL to the form | [Blog post draft](blog-post-draft.md); `[AUTHOR: blog URL]` |
+| Social Blitz | Post about the project with #KiroweenHackathon26 and add the post link to the form | Entered. Post: https://x.com/engineer_num1/status/2128851667093512401 ([drafts](social-posts.md)) |
+| Bonus Blog | Publish the blog post and add its URL to the form | Entered. Post on DEV: https://dev.to/hiro3/bury-vulnerabilities-before-they-rise-building-zero-day-cemetery-with-kiro-4gbe ([source](blog-post-draft.md)) |
 | Best Demo | Nothing to enter; it is judged automatically from the video | [Demo storyboard](demo-storyboard.md) |
 
-Best Startup, Best Student, Best Ghost of Kiroween Past, and Best Kiro Crew App have their own eligibility rules. This draft does not target them: `[AUTHOR: decide]`.
+Best Startup, Best Student, Best Ghost of Kiroween Past, and Best Kiro Crew App have their own eligibility rules. The submission does not enter them.
 
 ## Honest status
 

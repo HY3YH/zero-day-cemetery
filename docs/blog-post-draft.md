@@ -1,8 +1,7 @@
 <!--
-Editor notes (delete before publishing):
-- Dev.to: put the H1 in the title field and paste the rest as the body. Suggested tags: kiro, kiroweenhackathon26, security, typescript.
-- Replace every [AUTHOR: ...] placeholder and [YOUTUBE URL].
-- A Kiro sub-agent drafted this post from the project fact sheet. Decide how you disclose AI assistance.
+Published on DEV on 2026-12-04 (JST): https://dev.to/hiro3/bury-vulnerabilities-before-they-rise-building-zero-day-cemetery-with-kiro-4gbe
+- The H1 went into the title field, and the rest, without this comment, is the body. Tags: kiroweenhackathon26, kiro, security, typescript.
+- A Kiro sub-agent drafted this post from the project fact sheet, and a Kiro session finished it. The DEV AI disclosure is set to "Fully Autonomous".
 -->
 
 # Bury Vulnerabilities Before They Rise: Building Zero-Day Cemetery with Kiro
@@ -17,8 +16,6 @@ This post was written as part of the Kiroween 2026 hackathon.
 
 CVSS rates technical severity. FIRST's EPSS estimates the probability of exploitation activity in the next 30 days. CISA's Known Exploited Vulnerabilities (KEV) catalog lists vulnerabilities exploited in the wild. Dashboards often fold these signals into one color or number. A CVSS 10 then reads as "under attack", and the analyst cannot see why one item is urgent and another can wait.
 
-[AUTHOR: where you have met this problem yourself.]
-
 ## The idea: a cemetery that keeps its facts straight
 
 Zero-Day Cemetery is a local-first tool for vulnerability triage, prioritization, and remediation tracking. Each vulnerability is a tombstone with fog, state ornaments, and ghost commentary, and the theme never changes the data. Every grave keeps the **official evidence state**, such as Watchlist or Known Exploited, apart from the **fictional presentation**, which the dossier calls "A visual theme. It is not security evidence." The **internal priority** (0–100) is labeled "Product score, separate from CVSS and EPSS", and every simulator result says "Hypothetical simulation — not exploitation evidence."
@@ -27,7 +24,7 @@ Zero-Day Cemetery is a local-first tool for vulnerability triage, prioritization
 
 ## Three moments from the demo
 
-These values match the testing report's connected-mode run on 2026-12-01 (13:53 JST), after the ID change below.
+These values come from the local API seed. The [demo video](https://youtu.be/S1yu_G6DmBk) shows all three, and the repository's testing report records the runs that checked them.
 
 ### 1. CVSS 10 and EPSS 99%, yet only Watchlist
 
@@ -41,7 +38,7 @@ Synthetic record CVE-2099-10399 has CVSS 1.7 (Low) and EPSS 71%. It carries a sy
 
 ### 3. A failed fix reopens the grave
 
-Synthetic record CVE-2099-10019 has one open remediation task. The task moves to In progress, then Verifying. Verification fails ("Synthetic regression check failed on staging.") and the official state becomes **Reopened**. After rework, a second verification passes and the state becomes **Remediated**. A pass or fail without evidence returns 400, and a jump from FAILED to VERIFIED returns 409. Each transition writes an audit event that records the resulting official state.
+Synthetic record CVE-2099-10019 has one open remediation task. The task moves to In progress, then Verifying. Verification fails with the written evidence "Synthetic regression test failed.", and the official state becomes **Reopened**. After rework, a second verification passes and the state becomes **Remediated**. A pass or fail without evidence returns 400, and a jump from FAILED to VERIFIED returns 409. Each transition writes an audit event that records the resulting official state.
 
 ## The day our synthetic IDs moved to 2099
 
@@ -51,7 +48,7 @@ On 2026-12-01 we moved every synthetic ID in the server seed and the browser dem
 
 ## How Kiro was used
 
-[AUTHOR: which Kiro clients you used and how you split the work.]
+All of the work ran in Kiro IDE agent sessions. The main session read the spec, edited code, ran the build and tests, and dispatched sub-agents to inventory the code and rewrite the docs.
 
 **Steering rules that became code.** `.kiro/steering/product.md` says severity alone is not evidence of exploitation. In the shared state function, Known Exploited depends only on KEV membership or confirmed evidence, so CVSS and EPSS can raise the official state to Critical or Watchlist at most:
 
@@ -75,9 +72,11 @@ The JSON import route also rejects `isKev: true`.
 
 **Parallel sub-agents with file ownership.** They rewrote the docs, including a draft of this post. Each owned a fixed list of files and worked from one fact sheet of verified values. Where the sheet and the code disagreed, the code won.
 
-**Property-based tests.** The fast-check properties use a fixed seed and 300 runs each, so every run sees the same inputs. P1 checks R4.6 over random CVSS, EPSS, severity, and exposure values. P4 checks that raising one risk factor never lowers the internal priority.
+**Property-based tests.** The fast-check properties use a fixed seed and 300 runs each, so every run sees the same inputs. P1 checks R4.6 over random CVSS, EPSS, severity, and exposure values. P4 checks that raising one risk factor never lowers the internal priority. The sub-agent that added the properties also found a simulator bug the existing tests had missed: two strategies capped a compensating control at 0.95, which weakened a stronger existing control. It is fixed, with a regression test.
 
 **Regression tests that failed first.** Each connected-mode fix came with a regression test, and each of those tests failed when its defect was put back. The other fixes got regression tests written alongside them. At the final gate (2026-12-02, 01:06 JST), `npm run build` exited 0, `npm test` passed 242 tests in 26 files with 0 failures, `npm audit` found 0 vulnerabilities, and the secret guard reported no findings.
+
+**A demo video recorded by Kiro.** A Kiro session wrote [`scripts/record-demo.mjs`](https://github.com/HY3YH/zero-day-cemetery/blob/main/scripts/record-demo.mjs). It drives the running app in headless Chromium, captures frames through the Chrome DevTools screencast, and encodes them with ffmpeg. It checks five on-screen values, such as the simulator result and the newest audit row, and stops the take if one is wrong. The first take exposed a bug: a newly opened view kept the previous view's scroll position. The fix came with a regression test that failed before it.
 
 We did not use MCP servers or Kiro powers.
 
@@ -89,7 +88,7 @@ We did not use MCP servers or Kiro powers.
 4. **Change the identifier, not only the label.** A label warns about a misreading. A 2099 ID rules it out.
 5. **A spec does not stop drift.** Simulator strategy names drifted across layers (G1, fixed on 2026-12-01), and priority thresholds still differ (G2).
 
-[AUTHOR: one lesson in your own words.]
+6. **Let a script record the demo.** The first scripted take exposed a bug that no test had caught, and the value checks stop a take before a wrong state reaches the video.
 
 ## What is not done yet
 
@@ -100,8 +99,10 @@ We did not use MCP servers or Kiro powers.
 
 - **Live demo:** https://hy3yh.github.io/zero-day-cemetery/ runs in your browser with 48 different synthetic records (CVE-2099-12000 to CVE-2099-12047) and contacts no server, feed, or AI provider. Its remediation sandbox resets on reload. The three records above are only in the local API seed.
 - **Code (MIT):** https://github.com/HY3YH/zero-day-cemetery
-- **Video:** [YOUTUBE URL]
+- **Video:** https://youtu.be/S1yu_G6DmBk
 
 Locally, run `npm install` and `npm run dev`, then open http://localhost:5173. The first start seeds 500 synthetic vulnerabilities and 50 synthetic assets. The dev script needs a POSIX shell, and only Node.js 24 on macOS was tested.
 
-[AUTHOR: closing sentence.] Bury vulnerabilities before they rise.
+Thanks for reading, and happy Kiroween. Bury vulnerabilities before they rise.
+
+*Kiro drafted this post from the project's verified facts. Every number in it comes from the repository.*

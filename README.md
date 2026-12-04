@@ -7,6 +7,7 @@ Zero-Day Cemetery is a local-first, defensive tool for vulnerability triage, pri
 Built with Kiro for Kiroween 2026.
 
 - **Live demo:** <https://hy3yh.github.io/zero-day-cemetery/>. A static, browser-only build with synthetic data only. It makes no API, feed, or AI requests, and remediation changes run in a browser sandbox that resets on reload.
+- **Devpost:** <https://devpost.com/software/zero-day-cemetery> (Kiroween 2026, Costume Contest).
 - **Demo video:** <https://youtu.be/S1yu_G6DmBk> (2:52, on-screen captions, no audio). It was recorded from the running local app by [`scripts/record-demo.mjs`](scripts/record-demo.mjs).
 
 **Status:** working local-first app. At the final gate on 2026-12-02 (01:06 JST), on macOS with Node.js v24.21.0 and npm 11.19.0, `npm run build` succeeded, `npm test` passed 242 tests in 26 files with 0 failures (shared 142 in 10 files, server 39 in 6, web 61 in 10), `npm audit` reported 0 known vulnerabilities, and the secret guard (`node scripts/secret-guard.mjs --all`) reported no findings. The [testing report](docs/testing-report.md) has the details and lists what was not run.

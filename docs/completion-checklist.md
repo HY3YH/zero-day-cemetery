@@ -6,7 +6,7 @@
 
 - **Offline local demo:** ready, with the gaps below disclosed. Build, tests, audit, and the secret guard scan passed at the final gate (2026-12-02, 01:06 JST).
 - **Hosted static demo:** published as a browser-only build with synthetic data only (see [Publishing](#publishing)).
-- **Hackathon submission:** not complete. The demo video, the Devpost form, and team details are pending.
+- **Hackathon submission:** submitted on Devpost on 2026-12-04 (JST) in the Costume Contest category, with the Social Blitz and Bonus Blog prizes: <https://devpost.com/software/zero-day-cemetery>.
 - **Not ready** for internet exposure or real vulnerability data without the steps in [Installation](installation.md).
 
 ## Verified on 2026-12-01 (final gate)
@@ -37,7 +37,7 @@ The final gate covered each checked item below.
 - [ ] All docs checked against the code after the 2026-12-01 changes.
 - [x] An evidence-integrity review of the README, docs, and UI copy, with its verdict recorded. On 2026-12-04 two more runs reviewed that day's changes and their fixes; a re-run on the full 2026-12-01 scope is still pending.
 - [x] The reviewer's reference facts use the 2099 ID range (`.kiro/agents/evidence-integrity-reviewer.md`).
-- [ ] Every `[AUTHOR: …]` and `[YOUTUBE URL]` placeholder replaced.
+- [ ] Every `[AUTHOR: …]` placeholder replaced. The YouTube URL is in.
 
 ## Repository and dependencies
 
@@ -170,14 +170,15 @@ The final gate covered each checked item below.
 
 ## Submission (deadline: Friday, December 4, 2026, 2:00 PM Pacific Time)
 
-- [ ] Category chosen: `[AUTHOR: category]`.
-- [ ] Demo video under 3 minutes, public on YouTube, showing the app working, with no unlicensed music or trademarks.
-- [ ] Devpost text pasted from [Hackathon submission](hackathon-submission.md), including the link to the Kiro write-up.
-- [ ] Working app URL (<https://hy3yh.github.io/zero-day-cemetery/>) entered in the form. The static demo needs no credentials.
-- [ ] Team members entered (teams of up to 3).
-- [ ] Confirmation that the project was built during the submission period (Oct 30 to Dec 4, 2026).
-- [ ] Bonus: a Social Blitz post with #KiroweenHackathon26, with its URL in the form.
-- [ ] Bonus: a published blog post based on the [blog post draft](blog-post-draft.md), with its URL in the form.
+- [x] Category chosen: Costume Contest.
+- [x] Demo video under 3 minutes, public on YouTube, showing the app working, with no music or trademarks: <https://youtu.be/S1yu_G6DmBk> (2:52, captions only, no audio).
+- [x] Devpost text pasted from [Hackathon submission](hackathon-submission.md), including the link to the Kiro write-up.
+- [x] Working app URL (<https://hy3yh.github.io/zero-day-cemetery/>) entered in the form. The static demo needs no credentials.
+- [x] Team: an individual entry.
+- [x] Confirmation that the project was built during the submission period (Oct 30 to Dec 4, 2026), given by the author on the Devpost form.
+- [x] Bonus: a Social Blitz post starting with #KiroweenHackathon26, with its URL in the form: <https://x.com/engineer_num1/status/2128851667093512401>.
+- [x] Bonus: a blog post published on DEV from the [blog post draft](blog-post-draft.md), with its URL in the form: <https://dev.to/hiro3/bury-vulnerabilities-before-they-rise-building-zero-day-cemetery-with-kiro-4gbe>.
+- [x] Devpost status: Submitted.
 
 ## Sign-off
 

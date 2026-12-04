@@ -1,5 +1,7 @@
 # Social posts: Zero-Day Cemetery
 
+**Posted on X on 2026-12-04 (JST):** <https://x.com/engineer_num1/status/2128851667093512401>. The posted text is the X draft below, with the placeholder replaced by "Kiro changed how I build: rules first, then Kiro turns them into code and tests." Its URL is in the Devpost form.
+
 Drafts for the Kiroween 2026 Social Blitz bonus prize. Each post starts with `#KiroweenHackathon26`, names a favorite Kiro feature, leaves room for how Kiro changed your approach, and links the repository and the live demo. Copy the text inside a block and replace the `[AUTHOR: …]` placeholder before posting.
 
 Character counts include the placeholder as written and count each URL in full.
