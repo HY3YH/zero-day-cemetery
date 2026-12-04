@@ -73,8 +73,8 @@ Statuses: `[ ]` queued, `[-]` partial, `[x]` complete, `[!]` blocked.
 - [x] 8.4 Hackathon submission draft, 2:50 demo storyboard, blog draft, social posts.
 - [x] 8.5 Kiro development evidence and completion checklist.
 - [x] 8.6 Public repository (MIT) and static GitHub Pages demo with a browser sandbox.
-- [ ] 8.7 Record and upload the demo video (author).
-- [ ] 8.8 Fill in the Devpost form and every `[AUTHOR: …]` placeholder (author).
+- [x] 8.7 Demo video recorded by `scripts/record-demo.mjs` and published on YouTube as Public (2:52): https://youtu.be/S1yu_G6DmBk.
+- [x] 8.8 Devpost form filled in and submitted on 2026-12-04 (JST), Costume Contest, with the Social Blitz and Bonus Blog prizes: https://devpost.com/software/zero-day-cemetery.
 
 ## Known gaps (documented, not hidden)
 
@@ -93,9 +93,9 @@ Statuses: `[ ]` queued, `[-]` partial, `[x]` complete, `[!]` blocked.
 
 ## Handoff — remaining work in priority order
 
-1. Author: record the video from `docs/demo-storyboard.md` and upload it to YouTube as Public (under 3:00).
-2. Author: fill in the Devpost form from `docs/hackathon-submission.md`, choose the category, and replace every `[AUTHOR: …]` placeholder.
-3. Optional: `gh auth refresh -s workflow`, then commit `.github/workflows/` to enable CI.
+1. Until winners are announced, leave the repository, the video, the live demo, and the linked posts unchanged. Devpost warns that changes after the deadline can affect eligibility. Keep building in a fork.
+2. Done on 2026-12-04 (JST): the video is public, and the Devpost submission is in with both bonus prize entries.
+3. Optional, after judging: `gh auth refresh -s workflow`, then commit `.github/workflows/` to enable CI.
 4. G2 then G3: one set of priority thresholds, then remove the server compatibility layer.
 5. Run the Playwright smoke and axe; do a manual keyboard, screen-reader, zoom, and contrast review.
 6. Pagination with server-side search beyond the first 48 records.

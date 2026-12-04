@@ -37,7 +37,7 @@ The final gate covered each checked item below.
 - [ ] All docs checked against the code after the 2026-12-01 changes.
 - [x] An evidence-integrity review of the README, docs, and UI copy, with its verdict recorded. On 2026-12-04 two more runs reviewed that day's changes and their fixes; a re-run on the full 2026-12-01 scope is still pending.
 - [x] The reviewer's reference facts use the 2099 ID range (`.kiro/agents/evidence-integrity-reviewer.md`).
-- [ ] Every `[AUTHOR: …]` placeholder replaced. The YouTube URL is in.
+- [x] Every `[AUTHOR: …]` placeholder in the submission text, the blog post, and the posted X draft replaced. The unused LinkedIn and Bluesky drafts in `docs/social-posts.md` keep theirs.
 
 ## Repository and dependencies
 
