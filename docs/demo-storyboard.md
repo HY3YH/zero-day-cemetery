@@ -4,6 +4,16 @@ Recording script for the Kiroween 2026 demo video. **Total runtime: 2:50.** Judg
 
 Values come from the connected-mode check on a fresh seed (2026-12-01, JST) or from the app's code. Grave positions that were only computed, not seen on screen, are marked "expected"; confirm them in rehearsal. Simulator numbers are left out on purpose: narrate the chart, the remediation days, and the reduction instead. All data in the video is synthetic. Seeded CVE IDs use the fictional year 2099, and seeded KEV flags are synthetic scenario flags, not CISA data.
 
+## Automated recording
+
+The published video follows these segments, with captions instead of narration, and was recorded by [`scripts/record-demo.mjs`](../scripts/record-demo.mjs) instead of by hand. It runs 2:52 at 1080p and 30 fps and has no audio. The script also writes English captions (`.en.srt`) and chapter times into the gitignored `recordings/` folder.
+
+1. Start the API on a fresh database: `cd packages/server && env DATABASE_PATH=/tmp/zdc-video.sqlite PORT=8799 npx tsx src/index.ts`. Delete that database and its `-wal` and `-shm` files before each take, because the remediation walk ends Verified.
+2. Start the web app against that API: `cd packages/web && env ZDC_API_PROXY=http://127.0.0.1:8799 npx vite --host 127.0.0.1 --port 5179 --strictPort`.
+3. From the repository root, run `node scripts/record-demo.mjs`. It needs ffmpeg with libx264 and a Playwright Chromium (`npx playwright install chromium`).
+
+The script stops with an error instead of finishing the video when an expected element is missing or a checked value is wrong. The second grave by internal priority must be CVE-2099-10399. The simulator result must read 3 days, 97.8, and 21 days. CVE-2099-10131 must be in the AI Gravedigger list, the newest audit row must be the CVE-2099-10019 closure, and the ghost commentary switch must turn off.
+
 ## Setup
 
 1. Stop any running server. Delete `packages/server/data/zero-day-cemetery.sqlite*` (the database and its `-wal` and `-shm` files). This also removes earlier tasks and audit events.

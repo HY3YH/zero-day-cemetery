@@ -94,7 +94,7 @@ We did not use MCP servers or Kiro powers.
 ## What is not done yet
 
 - G2 and a server compatibility layer (G3) are open. The cemetery loads only the first 48 records, and asset assignment is a browser-only preview.
-- Playwright, axe, and a manual accessibility review have not been run. Live feeds and external AI have never been called. All results here come from local runs on macOS.
+- The Playwright smoke specs, axe, and a manual accessibility review have not been run. Live feeds and external AI have never been called. All results here come from local runs on macOS.
 
 ## Try it
 

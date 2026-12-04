@@ -34,7 +34,7 @@ The choice belongs to the author: `[AUTHOR: category]`.
 | `/.kiro` directory at the root, not gitignored | Done | `.kiro/steering/`, `.kiro/specs/zero-day-cemetery/`, `.kiro/hooks/`, `.kiro/agents/` |
 | URL to a working app | Done: static demo | [Live demo](https://hy3yh.github.io/zero-day-cemetery/) runs in the browser; no credentials needed |
 | Write-up on how Kiro was used | Done | [Kiro development evidence](kiro-development-evidence.md); short version in the About text below |
-| Demo video under 3 minutes, public on YouTube | To do | Record from the [demo storyboard](demo-storyboard.md) (2:50) and upload as Public |
+| Demo video under 3 minutes, public on YouTube | Recorded; upload to do | 2:52, captions only, recorded from the running local app by [`scripts/record-demo.mjs`](../scripts/record-demo.mjs). Upload it to YouTube as Public |
 | Devpost form fields | To do | Category, team, the text below, video URL, gallery images |
 | New project built in the submission period (Oct 30 to Dec 4, 2026) | `[AUTHOR: confirm]` | |
 
@@ -52,7 +52,7 @@ Before you press Submit, open the repository and the live demo in a private brow
 
 > Zero-Day Cemetery is a local-first vulnerability triage and remediation tracker with a haunted cemetery UI. Each CVE is a tombstone that states CVSS, EPSS, KEV, and an evidence-based official state, so severity never becomes an exploitation claim. All demo data is synthetic and labeled.
 
-**Built with:** TypeScript, React, Vite, Tailwind CSS, Framer Motion, TanStack Query, Node.js, Fastify, SQLite, better-sqlite3, Zod, Vitest, fast-check, GitHub Pages, Kiro
+**Built with:** TypeScript, React, Vite, Tailwind CSS, Framer Motion, TanStack Query, Node.js, Fastify, SQLite, better-sqlite3, Zod, Vitest, fast-check, Playwright, GitHub Pages, Kiro
 
 **Try it out:**
 
@@ -107,8 +107,9 @@ All demo data is synthetic and labeled. Synthetic CVE IDs use the fictional year
 - **Hooks** (`.kiro/hooks/`): an evidence-integrity prompt at session start, a configured `npm test` run after each spec task, and a secret guard that blocks `git commit`, `git push`, and `gh repo create` when publishable files contain credentials, private keys, a tracked `.env` file, or absolute home-directory paths.
 - **Custom agent:** `evidence-integrity-reviewer`, created with Kiro's custom-agent-creator. It is read-only and returns file:line findings with a PASS, PASS WITH FIXES, or BLOCK verdict.
 - **Sub-agents:** context-gatherer sub-agents inventoried the as-built web app and server and found connected-mode defects. Parallel sub-agents then rewrote the docs from a verified fact sheet.
-- **Property-based tests** with fast-check for the shared domain rules. We did not use MCP servers or Kiro powers.
-- **Kiro IDE:** the work ran in Kiro IDE agent sessions.
+- **Property-based tests:** 15 fast-check properties pin the shared domain rules with a fixed seed. For example, no mix of CVSS, EPSS, exposure, or task history can produce Known Exploited without KEV membership or confirmed evidence. The sub-agent that added them also found a simulator bug the existing tests had missed: two strategies capped a compensating control at 0.95, which weakened a stronger existing control. It is fixed, with a regression test.
+- **A demo video recorded by Kiro:** a Kiro session wrote [`scripts/record-demo.mjs`](https://github.com/HY3YH/zero-day-cemetery/blob/main/scripts/record-demo.mjs). It drives the running app in headless Chromium, captures frames through the Chrome DevTools screencast, and encodes them with ffmpeg. It checks on-screen values, such as the simulator result and the newest audit row, and stops the take if one is wrong. The first take exposed a bug: a newly opened view kept the previous view's scroll position. The fix came with a regression test that failed before it.
+- **Kiro IDE:** the work ran in Kiro IDE agent sessions. We did not use MCP servers or Kiro powers.
 
 Full write-up: https://github.com/HY3YH/zero-day-cemetery/blob/main/docs/kiro-development-evidence.md
 
@@ -156,7 +157,7 @@ Full write-up: https://github.com/HY3YH/zero-day-cemetery/blob/main/docs/kiro-de
 | Technological Implementation | Pure domain rules in `packages/shared/src/` (`state.ts`, `remediation.ts`, `priority.ts`, `simulation.ts`); Zod on every route and prepared statements in `packages/server/src/`; bounded fetch in `packages/server/src/adapters/bounded-fetch.ts`; AI provider interface in `packages/server/src/ai/`; property tests in `packages/shared/test/properties.test.ts`. See the [Testing report](testing-report.md) and [Threat model](threat-model.md). |
 | Design | Tombstones, state ornaments, and the legend in `packages/web/src/components/haunted-art.tsx` and `packages/web/src/styles/cemetery.css`; keyboard-navigable graves and a focus-trapped dossier; reduce motion and humor off in Settings; [screenshots](screenshots/). |
 | Innovation / Idea | A Halloween metaphor bound by evidence rules: "Synthetic KEV scenario only" on seeded records, fictional-year CVE IDs, a simulator that labels itself hypothetical, and an AI answer that says when exploitation is not established. The rules live in [`.kiro/steering/product.md`](../.kiro/steering/product.md). |
-| Presentation | A 2:50 video script ([Demo storyboard](demo-storyboard.md)), the live static demo, the [README](../README.md) with screenshots, and the status table below. |
+| Presentation | A 2:52 captions-only video recorded from the running app by [`scripts/record-demo.mjs`](../scripts/record-demo.mjs), the [demo storyboard](demo-storyboard.md), the live static demo, the [README](../README.md) with screenshots, and the status table below. |
 
 ## Optional bonus prizes
 
@@ -172,13 +173,13 @@ Best Startup, Best Student, Best Ghost of Kiroween Past, and Best Kiro Crew App 
 
 | Area | Status |
 |---|---|
-| Local app (API and web) | Working. The demo path was verified in headless Chromium against the real API on a fresh seed, 2026-12-01 (JST). |
+| Local app (API and web) | Working. The demo path was verified in headless Chromium against the real API on a fresh seed on 2026-12-01 (JST), and again by `scripts/record-demo.mjs` on 2026-12-04 (JST). |
 | Hosted static demo | Browser-only build with 48 synthetic records. It contacts no server, feed, or AI provider. Remediation runs in a sandbox that resets on reload. |
 | Build, tests, audit | At the final gate on 2026-12-02 (01:06 JST), on macOS with Node.js v24.21.0 and npm 11.19.0: `npm run build` succeeded, `npm test` passed 242 tests in 26 files with 0 failures (shared 142 in 10 files, server 39 in 6, web 61 in 10), `npm audit` found 0 vulnerabilities, and the secret guard (`node scripts/secret-guard.mjs --all`) reported no findings. Details: [Testing report](testing-report.md). |
 | Property-based tests | fast-check with fixed seed 2026 and 300 runs per property, part of the shared suite that `npm test` runs. |
 | Live threat feeds | Implemented and off by default. Never run against the real services; the parsers are tested with fixture payloads. |
 | External AI | OpenAI provider implemented, never called, and not reachable from the UI, which never sends the opt-in. Anthropic is not implemented. |
-| Accessibility | Landmarks, a skip link, keyboard-navigable graves, a focus-trapped dialog, and reduced motion are built in. Playwright and axe were not run, and no manual keyboard, screen-reader, zoom, contrast, or mobile review was done. |
+| Accessibility | Landmarks, a skip link, keyboard-navigable graves, a focus-trapped dialog, and reduced motion are built in. The Playwright smoke specs and axe were not run, and no manual keyboard, screen-reader, zoom, contrast, or mobile review was done. |
 | Simulator strategy mapping (G1) | Fixed on 2026-12-01: each strategy has one meaning in API and browser modes. |
 | Priority categories (G2), server compatibility layer (G3) | Open and documented. |
 | Scale | The UI loads the first 48 records. There is no pagination, CVE search covers loaded records only, and the cemetery has no list view. |

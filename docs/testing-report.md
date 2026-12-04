@@ -2,7 +2,7 @@
 
 ## Report status
 
-**Execution status: PASS (local, offline).** The production build, every automated suite, the dependency audit, and the secret guard passed at the final gate on 2026-12-02 (01:06 JST). After the gate, the demo path was run end to end in headless Chromium against the real API on a fresh seed, and the static browser-only build was checked at its public URL after deployment. Both runs took place at 23:56 JST. The project's custom evidence-integrity reviewer agent reviewed the judge-facing docs and UI copy earlier the same day, and the findings that mattered were fixed before the final gate. Live threat feeds and external AI were disabled on purpose. This report covers the offline, synthetic-data default only.
+**Execution status: PASS (local, offline).** The production build, the Vitest suites of all three workspaces (`npm test`), the dependency audit, and the secret guard passed at the final gate on 2026-12-02 (01:06 JST). Shortly before that gate, at 23:56 JST on 2026-12-01, the demo path was run end to end in headless Chromium against the real API on a fresh seed, and the static browser-only build was checked at its public URL. Also on 2026-12-01, before the final gate, the project's custom evidence-integrity reviewer agent reviewed the judge-facing docs and UI copy, and the findings that mattered were fixed before that gate. After the gate, the static build was redeployed with the page-scroll fix and checked at its public URL for views opening at the top. On 2026-12-04 (JST), the committed recording script ran the demo path against the real API on a fresh seed, its five value checks passed, and that run produced the published video. The reviewer agent also reviewed that day's documentation changes; see [Evidence integrity review](#evidence-integrity-review). Live threat feeds and external AI were disabled on purpose. This report covers the offline, synthetic-data default only.
 
 Only executed checks are reported as PASS. Checks that were not run are listed under [Not executed](#not-executed).
 
@@ -14,7 +14,7 @@ Only executed checks are reported as PASS. Checks that were not run are listed u
 | Operating system | macOS (darwin) |
 | Node.js | v24.21.0 |
 | npm | 11.19.0 |
-| Browser for UI runs | Chromium headless shell (Playwright build 1255), 1440×900 |
+| Browser for UI runs | Chromium headless shell (Playwright build 1255), 1440×900. The demo recording used a 1280×720 viewport at 1.5× scale |
 | Live network used | No (`ENABLE_LIVE_FEEDS=false`) |
 | External AI used | No (`AI_PROVIDER=none`) |
 | Databases | Throwaway files under `/tmp`, freshly seeded, deleted after use |
@@ -32,7 +32,7 @@ An earlier cycle on 2026-12-01 also booted the compiled server (`node dist/index
 
 ## Demo path in the browser, connected to the real API
 
-Run on 2026-12-01 at 23:56 JST, after the final gate, with `tsx src/index.ts` on a freshly seeded database and the Vite dev server. All values are synthetic. The same run produced the screenshots in `docs/screenshots/`.
+Run on 2026-12-01 at 23:56 JST, before the final gate and the page-scroll fix, with `tsx src/index.ts` on a freshly seeded database and the Vite dev server. All values are synthetic. The same run produced the screenshots in `docs/screenshots/`.
 
 | Step | Status | Observed |
 |---|---|---|
@@ -48,9 +48,24 @@ Run on 2026-12-01 at 23:56 JST, after the final gate, with `tsx src/index.ts` on
 | Audit trail | PASS | "Remediation updated" rows such as "VERIFYING → VERIFIED · official state REMEDIATED · evidence recorded", actor `local-user` |
 | Humor and motion off | PASS | "OPERATIONAL SUMMARY · CVE-2099-10057 …"; footer "Humor off · Motion reduced" |
 
+## Scripted demo recording
+
+Run on 2026-12-04 at 21:09 JST with the committed [`scripts/record-demo.mjs`](../scripts/record-demo.mjs) on the app code of commit `973cad7`, against `tsx src/index.ts` on a freshly seeded database and the Vite dev server. This run produced the published video. The script stops with an error when an expected element is missing or one of its five value checks fails, so a finished run means those five checks passed. The other observed values, including the Recording row, come from the script's console output and from `ffprobe` and `ffmpeg`. All values are synthetic.
+
+| Check | Status | Observed |
+|---|---|---|
+| Second grave by internal priority | PASS | CVE-2099-10399 (checked). Logged label: "CVE-2099-10399, LOW, official state Known Exploited, internal priority 80.56"; the Known Exploited state comes from a synthetic KEV flag |
+| Simulator result | PASS | After the baseline preview was replaced, the result read 3 days, 97.8, and 21 days |
+| AI Gravedigger record list | PASS | CVE-2099-10131 is listed |
+| Newest audit row | PASS | The CVE-2099-10019 closure, with REMEDIATED |
+| Ghost commentary switch | PASS | It turned off |
+| Recording | PASS | ffmpeg exit code 0; 171.6 s, 1920×1080 at 30 fps, H.264, no audio track; 26 caption entries; a full decode reported no errors |
+
+An earlier run at 20:43 JST the same day passed the same checks. After it, one caption was reworded to call the seeded confirmed evidence synthetic, and the video was recorded again.
+
 ## Static browser-only build
 
-Built after the final gate with `export VITE_STATIC_DEMO=true && npm run build --workspace @zdc/web -- --base=/zero-day-cemetery/`, deployed to the `gh-pages` branch (live at 23:51 JST), and checked at https://hy3yh.github.io/zero-day-cemetery/ at 23:56 JST.
+Built on 2026-12-01, before the final gate, with `export VITE_STATIC_DEMO=true && npm run build --workspace @zdc/web -- --base=/zero-day-cemetery/`, deployed to the `gh-pages` branch (live at 23:51 JST), and checked at https://hy3yh.github.io/zero-day-cemetery/ at 23:56 JST. After the final gate it was rebuilt from commit `973cad7` with the page-scroll fix and redeployed (`gh-pages` commit `d81b778`); see the last row.
 
 | Check | Status | Observed |
 |---|---|---|
@@ -62,12 +77,13 @@ Built after the final gate with `export VITE_STATIC_DEMO=true && npm run build -
 | Source cards | PASS | All 4 cards read "Never retrieved"; none shows a retrieval time |
 | Network | PASS | 0 API requests and 0 cross-origin requests during the whole run |
 | Errors | PASS | No page errors or console errors |
+| After the redeploy: views open at the top | PASS | Each of the 8 views opened with the page at the top after the previous view had been scrolled down. No page errors or console errors |
 
 ## Publication and hosted demo
 
 | Item | Status | Observed |
 |---|---|---|
-| Public repository | PASS | https://github.com/HY3YH/zero-day-cemetery. First commit `4bec1e2` on `main` on 2026-12-01, followed by fix commits the same day. GitHub reports visibility public, default branch `main`, and license MIT |
+| Public repository | PASS | https://github.com/HY3YH/zero-day-cemetery. First commit `4bec1e2` on `main` on 2026-12-01, followed by fix and documentation commits through 2026-12-04. GitHub reports visibility public, default branch `main`, and license MIT |
 | Secret guard before publishing | PASS | `node scripts/secret-guard.mjs --all` ran before each push with no findings |
 | Excluded from the push | Noted | `.github/workflows/` stays local: the publishing token lacks GitHub's `workflow` scope |
 | Hosted demo | PASS | https://hy3yh.github.io/zero-day-cemetery/ serves the static build from the `gh-pages` branch. GitHub reports the Pages status as built |
@@ -90,12 +106,29 @@ On 2026-12-01 the custom Kiro agent `evidence-integrity-reviewer` (`.kiro/agents
 | F11 The confirmed-evidence label in the known-exploited queue ignored synthetic provenance | Minor | Fixed |
 | F12 The simulator preview said it would "validate the current controls" | Minor | Fixed |
 
-The reviewer was not re-run after the fixes, so no PASS verdict is claimed. The two blocker fixes are covered by tests that failed when the old behavior was put back.
+The reviewer was not re-run on the full 2026-12-01 scope after these fixes, so no PASS verdict is claimed for it. The two blocker fixes are covered by tests that failed when the old behavior was put back.
 
-## Regression tests added on 2026-12-01
+### Second run, 2026-12-04 (JST)
+
+The same agent reviewed that day's changes: the submission text and the Devpost and YouTube paste files, this report, the Kiro evidence doc, the storyboard, and the recording script. Its verdict was **BLOCK: 1 blocker, 3 majors, 4 minors**, all about wording.
+
+| Finding | Severity | Resolution |
+|---|---|---|
+| F1 The sentence about the 2026-12-01 review read as if that review ran on 2026-12-04 | Blocker | Fixed in [Report status](#report-status) |
+| F2 This report had no regression-table row for the page-scroll test | Major | Row added |
+| F3, F7 The Kiro evidence doc and the script header overstated what the recording script checks | Major, Minor | Both now say it checks five values |
+| F4 "Every automated suite" included the Playwright smoke specs, which were not run, and "checked again" overstated the redeploy check | Major | Reworded |
+| F5 "Playwright and axe were not run" contradicted the Playwright-based recording script | Minor | Reworded so each doc names the Playwright smoke or end-to-end specs, not Playwright itself, as not run |
+| F6 The recording section mixed checked and logged values, and one row lacked the synthetic KEV label | Minor | Checked and logged values are separated, and the label is added |
+| F8 A caption called the seeded confirmed evidence "confirmed evidence" without "synthetic" | Minor | Caption fixed. The published video was re-recorded with it |
+
+A re-check of these fixes the same day returned **BLOCK: 1 blocker, 5 minors**. The blocker was an older sentence in the Kiro evidence doc that said the reviewer's 2026-12-01 blockers were found "after every automated test had passed", which no recorded run supports. The minors were wording that the first fixes had missed: three more bare "Playwright" mentions, a stale count of reviewer runs, this section's own "not re-run" sentence, and "manual browser runs" in the traceability matrix. All were fixed. The reviewer was not run a third time, so no PASS verdict is claimed for 2026-12-04 either.
+
+## Regression tests added on 2026-12-01 and 2026-12-02 (JST)
 
 | Test | Defect it guards against | Failed before the fix? |
 |---|---|---|
+| `packages/web/src/App.test.tsx` › opens a newly selected view at the top instead of the previous scroll position | A newly opened view kept the previous view's scroll position. Found in the first recording take | Yes. The test was written first and failed until the fix |
 | `packages/server/tests/api.test.ts` › lists each asset with the sorted CVE IDs linked to it | `GET /api/assets` returned no vulnerability IDs, so Asset Inventory showed no relationships with the API running (gap G4) | Written with the fix. The matching web test below was checked by reintroducing the defect |
 | `packages/web/src/connected-mode.test.tsx` › replaces browser fallback tasks with persisted API tasks and keeps the synthetic label | Patch Necromancer kept the browser demo tasks after the API answered, so transitions targeted task IDs the server does not have; the board badge said "Live source" for synthetic data | Yes, checked by reintroducing the defect |
 | Same file › shows the vulnerability IDs the API links to each asset | Asset Inventory ignored the API response after first showing fallback data | Yes |
@@ -163,7 +196,7 @@ The reviewer was not re-run after the fixes, so no PASS verdict is claimed. The 
 - Live NVD, CISA KEV, FIRST EPSS, or OSV requests.
 - External AI provider requests.
 - CI on GitHub. The workflow files in `.github/workflows/` exist only locally and are not in the published repository.
-- A second run of the evidence-integrity reviewer after its findings were fixed.
+- A re-run of the evidence-integrity reviewer on the full 2026-12-01 scope after its fixes, and a third run after the 2026-12-04 fixes.
 
 ## Known gaps that affect interpretation
 

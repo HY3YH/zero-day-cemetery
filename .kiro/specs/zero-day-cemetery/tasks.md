@@ -60,7 +60,7 @@ Statuses: `[ ]` queued, `[-]` partial, `[x]` complete, `[!]` blocked.
 
 - [x] 7.1 Shared domain tests (142, incl. the 36-pair transition matrix and 15 fast-check properties with seed 2026).
 - [x] 7.2 Server tests (39, incl. security regressions and simulation semantics).
-- [-] 7.3 Web tests (55). Not done: Playwright and axe runs.
+- [-] 7.3 Web tests (61). Not done: Playwright smoke-spec and axe runs.
 - [x] 7.4 Run all tests and production builds.
 - [x] 7.5 Dependency audit: 0 known vulnerabilities.
 
@@ -86,7 +86,7 @@ Statuses: `[ ]` queued, `[-]` partial, `[x]` complete, `[!]` blocked.
 - **G6 Scale.** The UI loads the first 48 records; no pagination or server-side search.
 - **G7 Operations.** No schema migrations; no refresh overlap lock; the UI's 2-second client timeout misreports long refreshes.
 - **G8 Errors.** Some framework-level 4xx errors (malformed JSON, rate-limit ban) return 500; a same-status PATCH (notes only) returns 409.
-- **G9 Validation not run.** Playwright, axe, manual accessibility review, live feeds, external AI.
+- **G9 Validation not run.** Playwright smoke specs, axe, manual accessibility review, live feeds, external AI.
 - **G10 CI.** Workflows exist locally in `.github/workflows/` but are not pushed: the publishing token lacks the `workflow` scope.
 - **G11 Browser demo states.** The 48 browser records keep fixed official states, so a record with an active demo task (for example CVE-2099-12000 with task-001) shows its evidence state instead of Remediation In Progress until a sandbox change derives it.
 - **G12 Priority band wording.** The internal priority band "High" reuses a CVSS severity word, and the dossier's severity badge is not prefixed with "CVSS" (reviewer finding F10).

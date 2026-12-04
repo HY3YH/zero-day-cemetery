@@ -275,7 +275,7 @@ Still missing:
 - a transactional import, a refresh overlap lock, and `Host` header validation;
 - schema migrations, plus tested backup and restore;
 - a clean-clone `npm ci`, CI, and an SBOM;
-- axe and Playwright runs, and a manual keyboard, reduced-motion, responsive, and screen-reader review;
+- axe and Playwright smoke-spec runs, and a manual keyboard, reduced-motion, responsive, and screen-reader review;
 - owners and acceptance decisions for the residual risks above.
 
 See [Threat model](threat-model.md) and [Testing report](testing-report.md).

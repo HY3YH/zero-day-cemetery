@@ -4,7 +4,7 @@
 
 **As built, 2026-12-01 (JST).** The application exists in three npm workspaces: `packages/shared`, `packages/server`, and `packages/web`. This document began as the target architecture approved for implementation. It keeps that design and adds **As built** notes wherever the code differs. [Current implementation status](#current-implementation-status) summarizes what exists, what was verified, and the known gaps.
 
-Text labeled **Design**, and the diagrams labeled "original design", record the original intent. **As built** notes describe behavior read from the code or checked in the final gate. Executed checks and their results are in the [Testing report](testing-report.md). This document does not claim any live-feed run, external AI call, Playwright run, or manual accessibility review. None of them happened.
+Text labeled **Design**, and the diagrams labeled "original design", record the original intent. **As built** notes describe behavior read from the code or checked in the final gate. Executed checks and their results are in the [Testing report](testing-report.md). This document does not claim any live-feed run, external AI call, run of the Playwright smoke specs, or manual accessibility review. None of them happened.
 
 ## Goals and constraints
 
@@ -673,7 +673,7 @@ Multi-tenant identity, internet-facing hardening, centralized authorization, hig
 
 - Final gate, 2026-12-02 (01:06 JST), on macOS with Node.js v24.21.0 and npm 11.19.0: `npm run build` exited 0, `npm test` passed 242 tests in 26 files with 0 failures (shared 142 in 10 files, server 39 in 6, web 61 in 10), `npm audit` found 0 vulnerabilities, and the secret guard (`node scripts/secret-guard.mjs --all`) reported no findings. The [Testing report](testing-report.md) has the details.
 - The demo path ran in headless Chromium against the real API on a fresh seed.
-- Not executed: the Playwright suite, axe, manual keyboard, screen-reader, zoom, contrast, and mobile review, live feed requests, external AI requests, a clean-clone `npm ci`, and runs on Windows or Linux. No CI runs on GitHub.
+- Not executed: the Playwright smoke specs, axe, manual keyboard, screen-reader, zoom, contrast, and mobile review, live feed requests, external AI requests, a clean-clone `npm ci`, and runs on Windows or Linux. No CI runs on GitHub.
 
 ### Fixed on 2026-12-01 (JST)
 
@@ -719,6 +719,6 @@ The code fixes below have regression tests. The last four items are repository h
 - The CSP covers API responses only.
 - Audit records are append-only by API surface only, with no database trigger.
 - The browser and server copies of the scoring weights can diverge.
-- Playwright and axe were not run, and no manual accessibility review was done.
+- The Playwright smoke specs and axe were not run, and no manual accessibility review was done.
 
 [Security limitations](security-limitations.md) lists the security consequences of these gaps.

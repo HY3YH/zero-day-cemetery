@@ -81,7 +81,7 @@ The secret guard script (`scripts/secret-guard.mjs`) has no dependencies. As wri
 
 ## Custom agent: evidence-integrity-reviewer
 
-Status: added on 2026-12-01 with Kiro's built-in custom-agent-creator, and run once on the published docs and UI copy the same day. Its first verdict was BLOCK (2 blockers, 2 majors, 8 minors). The findings and what was fixed are recorded in the [testing report](testing-report.md#evidence-integrity-review).
+Status: added on 2026-12-01 with Kiro's built-in custom-agent-creator, and run once on the published docs and UI copy the same day. Its first verdict was BLOCK (2 blockers, 2 majors, 8 minors). On 2026-12-04 it reviewed that day's changes (BLOCK: 1 blocker, 3 majors, 4 minors) and then re-checked the fixes (BLOCK: 1 blocker, 5 minors). Every finding was wording, and all were fixed. The findings and what was fixed are recorded in the [testing report](testing-report.md#evidence-integrity-review).
 
 - **Definition:** [`.kiro/agents/evidence-integrity-reviewer.md`](../.kiro/agents/evidence-integrity-reviewer.md).
 - **Read-only:** `tools: ["read"]`, `includeMcpJson: false`, `includePowers: false`. It can list, search, and read files. It cannot edit files, run commands or tests, use git, or fetch URLs, and it must never say that it ran or verified anything.
@@ -174,7 +174,7 @@ Limit: the server mostly runs its own compatible priority code (gap G3), so P3 a
 
 ## Work verified on 2026-12-01
 
-These changes were made on 2026-12-01, except the page-scroll fix, which was made early on 2026-12-02 (JST) while recording the demo video. The final gate (2026-12-02, 01:06 JST) ran their tests, and all passed. The last two rows have no tests: the custom agent has no saved review run, and hook runs are not logged.
+These changes were made on 2026-12-01, except the page-scroll fix, which was made early on 2026-12-02 (JST) while recording the demo video. The final gate (2026-12-02, 01:06 JST) ran their tests, and all passed. The last two rows have no tests: the custom agent's review runs are recorded only as findings in the testing report, and hook runs are not logged.
 
 | Change | Main files | Tests in the repository |
 |---|---|---|
@@ -186,7 +186,7 @@ These changes were made on 2026-12-01, except the page-scroll fix, which was mad
 | Readability and theme: larger small text, higher contrast, readable audit details | `packages/web/src/lib/audit-format.ts`, `packages/web/src/styles/` | `packages/web/src/lib/audit-format.test.ts` |
 | Page-scroll fix: a newly opened view starts at its top instead of keeping the previous view's scroll position | `packages/web/src/App.tsx` | `packages/web/src/App.test.tsx` (failed before the fix) |
 | Property-based tests | `packages/shared/test/properties.test.ts` | The file itself |
-| Custom agent | `.kiro/agents/evidence-integrity-reviewer.md` | One recorded review run; see the testing report |
+| Custom agent | `.kiro/agents/evidence-integrity-reviewer.md` | Recorded review runs on 2026-12-01 and 2026-12-04; see the testing report |
 | Secret guard hook | `.kiro/hooks/secret-guard-before-publish.json`, `scripts/secret-guard.mjs` | None. No hook run is logged; the `--all` scan result is under [Agent hooks](#agent-hooks) |
 
 The shared generator, which only tests use, still emits IDs with years 2020 to 2026. The seed and browser data are the records users see.
@@ -202,11 +202,12 @@ The shared generator, which only tests use, still emits IDs with years 2020 to 2
 | `.kiro/hooks/evidence-integrity.json` | A SessionStart prompt carries the evidence rule | That it fired in every session. Firing was observed at the start of the 2026-12-01 session |
 | `.kiro/hooks/test-after-spec-task.json` | `npm test` is configured to run after each spec task | That it ran or passed. Hook runs are not logged |
 | `.kiro/hooks/secret-guard-before-publish.json`, `scripts/secret-guard.mjs` | A publish-time scan with fixed rules that blocks with exit code 2. The `--all` scan at the final gate reported no findings | That it catches every secret format, or that the hook has fired. Hook runs are not logged |
-| `.kiro/agents/evidence-integrity-reviewer.md` | A read-only reviewer with checks C1 to C6 and a fixed verdict format. One run on 2026-12-01 found 12 issues, recorded in the testing report | That later edits pass. The verdict covers only the files that run reviewed |
+| `.kiro/agents/evidence-integrity-reviewer.md` | A read-only reviewer with checks C1 to C6 and a fixed verdict format. One run on 2026-12-01 found 12 issues, and two runs on 2026-12-04 found 8 and 6. All are recorded in the testing report | That later edits pass. The verdict covers only the files that run reviewed |
 | `packages/shared/test/properties.test.ts` | 15 properties in six groups tied to named acceptance criteria, with a fixed seed, passing in the final gate | The server's own priority path (G3) |
 | Regression tests in `api.test.ts`, `simulation.test.ts`, and `connected-mode.test.tsx` | Each 2026-12-01 defect is fixed and guarded | That no other connected-mode defects exist |
 | [Testing report](testing-report.md) | Commands run, results, environment, and what was not run | Anything it does not list |
 | `docs/screenshots/*.png` | How the UI rendered synthetic data in headless Chromium at 1440×900 | Live data, mobile layout, or accessibility |
+| `scripts/record-demo.mjs` | A Kiro session wrote the script that recorded the demo video from the running app. It stops a take when an expected element is missing or a checked value is wrong | That the app behaves the same with other data. It checks one fresh seed |
 
 ## Claims and their evidence, as built
 
@@ -227,7 +228,7 @@ The shared generator, which only tests use, still emits IDs with years 2020 to 2
 | The UI is accessible | Partly tested | Landmark, skip-link, and dialog-focus tests; no axe run or manual review |
 | End-to-end browser tests pass | Not run | A Playwright config and two specs exist |
 | Hooks automate checks | Partly evidenced | SessionStart firing observed; PostTaskExec and PreToolUse runs not logged |
-| The custom agent reviewed the docs | No evidence in the repository | Definition only |
+| The custom agent reviewed the docs | Partly evidenced | Findings and fixes of the 2026-12-01 and 2026-12-04 runs are in the testing report; raw output is not saved |
 | CI checks every change | Not active | No CI runs on GitHub |
 
 ## Observations from this build
@@ -235,8 +236,9 @@ The shared generator, which only tests use, still emits IDs with years 2020 to 2
 - Steering rules had the most effect where they could become code. The evidence rule in `product.md` now lives in the state derivation, the import validation, the local AI wording, and the UI labels, and tests pin each of those.
 - The spec and the handoff list in `tasks.md` let the 2026-12-01 session start from the first open item, gap G4, instead of rediscovering the state of the project.
 - Reading the as-built code with context-gatherer sub-agents found connected-mode defects that neither the task list nor the tests had caught.
-- The custom reviewer agent found two blockers on the published demo, an invented retrieval time and a "Live source" label on imported records, after every automated test had passed.
+- The custom reviewer agent found two blockers on the published demo that the existing tests had missed: an invented retrieval time and a "Live source" label on imported records.
 - Parallel sub-agents worked best with a fixed list of files each and one verified fact sheet. The documentation writers still reported several places where the fact sheet and the code disagreed, and the code won each time.
+- Recording the demo with a scripted browser doubled as an end-to-end check. The first take exposed the page-scroll bug, which no test had caught, and the script's five value checks stop a take when a checked value is wrong.
 
 ## Related documents
 

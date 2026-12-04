@@ -35,7 +35,7 @@ The final gate covered each checked item below.
 - [x] `tasks.md` updated for the 2026-12-01 additions: its "Last verified" line records the final gate, and task 1.5 lists all three hooks.
 - [x] Every image the README embeds exists in `docs/screenshots/` and shows synthetic labels (regenerated with CVE-2099 IDs on 2026-12-01).
 - [ ] All docs checked against the code after the 2026-12-01 changes.
-- [x] An evidence-integrity review of the README, docs, and UI copy, with its verdict recorded. A second run after the fixes is still pending.
+- [x] An evidence-integrity review of the README, docs, and UI copy, with its verdict recorded. On 2026-12-04 two more runs reviewed that day's changes and their fixes; a re-run on the full 2026-12-01 scope is still pending.
 - [x] The reviewer's reference facts use the 2099 ID range (`.kiro/agents/evidence-integrity-reviewer.md`).
 - [ ] Every `[AUTHOR: …]` and `[YOUTUBE URL]` placeholder replaced.
 
