@@ -1,6 +1,6 @@
 # Kiroween 2026 submission: Zero-Day Cemetery
 
-Paste-ready text for the Devpost form, with the checklist and evidence behind it. The "About the project" block can be pasted as is. Before you submit, fill in `[TEAM / MEMBERS]`, `[YOUTUBE URL]`, and the `[AUTHOR: …]` decisions in the checklist and bonus sections. The text describes behavior that exists in the repository. Gaps are listed under [Honest status](#honest-status).
+Paste-ready text for the Devpost form, with the checklist and evidence behind it. The "About the project" block can be pasted as is. Before you submit, fill in `[TEAM / MEMBERS]` and the `[AUTHOR: …]` decisions in the checklist and bonus sections. The text describes behavior that exists in the repository. Gaps are listed under [Honest status](#honest-status).
 
 **Deadline:** Friday, December 4, 2026, 2:00 PM Pacific Time.
 
@@ -12,7 +12,7 @@ Paste-ready text for the Devpost form, with the checklist and evidence behind it
 | Tagline | Bury vulnerabilities before they rise. |
 | Repository | https://github.com/HY3YH/zero-day-cemetery |
 | Live demo | https://hy3yh.github.io/zero-day-cemetery/ (static, browser-only build, synthetic data only) |
-| Demo video | `[YOUTUBE URL]` |
+| Demo video | https://youtu.be/S1yu_G6DmBk (Public, 2:52) |
 | Team | `[TEAM / MEMBERS]` |
 | License | MIT (`LICENSE` at the repository root) |
 | Category | Recommended: Costume Contest. Alternative: Frankenstein. |
@@ -34,7 +34,7 @@ The choice belongs to the author: `[AUTHOR: category]`.
 | `/.kiro` directory at the root, not gitignored | Done | `.kiro/steering/`, `.kiro/specs/zero-day-cemetery/`, `.kiro/hooks/`, `.kiro/agents/` |
 | URL to a working app | Done: static demo | [Live demo](https://hy3yh.github.io/zero-day-cemetery/) runs in the browser; no credentials needed |
 | Write-up on how Kiro was used | Done | [Kiro development evidence](kiro-development-evidence.md); short version in the About text below |
-| Demo video under 3 minutes, public on YouTube | Recorded; upload to do | 2:52, captions only, recorded from the running local app by [`scripts/record-demo.mjs`](../scripts/record-demo.mjs). Upload it to YouTube as Public |
+| Demo video under 3 minutes, public on YouTube | Done | [Public on YouTube](https://youtu.be/S1yu_G6DmBk), 2:52, captions only, recorded from the running local app by [`scripts/record-demo.mjs`](../scripts/record-demo.mjs) |
 | Devpost form fields | To do | Category, team, the text below, video URL, gallery images |
 | New project built in the submission period (Oct 30 to Dec 4, 2026) | `[AUTHOR: confirm]` | |
 
@@ -59,7 +59,7 @@ Before you press Submit, open the repository and the live demo in a private brow
 - Live demo: https://hy3yh.github.io/zero-day-cemetery/
 - Source: https://github.com/HY3YH/zero-day-cemetery
 
-**Video:** `[YOUTUBE URL]`
+**Video:** https://youtu.be/S1yu_G6DmBk
 
 **Image gallery** (files in [`screenshots/`](screenshots/), synthetic data only, CVE-2099 IDs): `cemetery.png`, `cemetery-overview.png`, `evidence-dossier.png`, `simulator.png`, `remediation-reopened.png`, `gravedigger.png`.
 

@@ -87,6 +87,7 @@ Built on 2026-12-01, before the final gate, with `export VITE_STATIC_DEMO=true &
 | Secret guard before publishing | PASS | `node scripts/secret-guard.mjs --all` ran before each push with no findings |
 | Excluded from the push | Noted | `.github/workflows/` stays local: the publishing token lacks GitHub's `workflow` scope |
 | Hosted demo | PASS | https://hy3yh.github.io/zero-day-cemetery/ serves the static build from the `gh-pages` branch. GitHub reports the Pages status as built |
+| Demo video | PASS | https://youtu.be/S1yu_G6DmBk, published 2026-12-04 (JST). Without a login, YouTube's oEmbed endpoint returns its title, and the watch page reports 172 s, not private, not unlisted, with the full description and chapter list |
 | Hosted demo in a browser | PASS | See [Static browser-only build](#static-browser-only-build) |
 
 ## Evidence integrity review
